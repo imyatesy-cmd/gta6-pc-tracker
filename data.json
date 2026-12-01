@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-11-30T13:12:24Z",
+ "fetched_at": "2026-12-01T03:57:04Z",
  "scale": [
   "Loads",
   "Starts up",
@@ -532,8 +532,8 @@
     }
    ],
    "reachable": true,
-   "stars": 14526,
-   "forks": 2665,
+   "stars": 14625,
+   "forks": 2696,
    "pushed_at": "2026-11-25T23:27:48Z",
    "created_at": "2026-11-23T21:47:25Z",
    "url": "https://github.com/Marvisak/VIctory",
@@ -565,7 +565,7 @@
     0
    ],
    "activity_capped": false,
-   "open_prs": 1850,
+   "open_prs": 1884,
    "contributors": 128,
    "commits": [
     {
@@ -662,6 +662,30 @@
    "status": "**Not playable yet, because of the framerate: about 1 frame per second in the\nworld.** Nothing else keeps the game from working: the title boots, runs its\nmenus at its own 30 fps, loads the world, plays the intro cutscene and\nreaches the **prologue**, the mission after it, with the graphics fully\ndisplayed. \n\n| Stage | State |\n|-------|-------|\n| Boot, first-boot screens (accessibility, language, settings, legal) | works, 30 fps |\n| Intro video with sound | works |\n| Start screen, profile and saves | works |\n| Loading into the world (about a minute) | works |\n| The intro cutscene | plays at about 1 fps (0.9-1.0 s a frame, warm cache, quiet machine): textured and lit characters with whole hair, buildings, sky, depth of field, the title card, credits and interface. Missing: ray-traced shadows and indirect light, the local-light shadow mask. Seen in some shots: a pink band over nearer bodies, a stand-in head on a secondary character for a few frames |\n| The prologue | reached; the graphics are fully displayed, at about 1 fps |\n\nIn the intro cutscene at 1 fps the opening credits land over other shots than\non a console: they follow the frame count, the shots follow the clock.\n\nTested on one machine: Windows 11, AMD RX 6700 XT (12 GB).\n\n> **Warning.** Entering the world on a real GPU hung it in earlier builds,\n> and Windows then reset the display driver (every monitor goes black for a\n> moment). The latest runs, several minutes each in the world, did not, but\n> it is not ruled out; a run can also end on a GPU fault (`crashes.log`). A\n> diagnostics build with `VICTORY_D3D12_WARP=1` renders on the software\n> adapter instead (too slow to reach the world in minutes).\n\nWhat each part does today and what it still needs:\n\n| Subsystem | Today | Needs |\n|-----------|-------|-------|\n| Loader | Runs the title's executable and its DLLs in our process; crash reports name the faulting code and are kept in `crashes.log` | – |\n| Runtime services | One signed-in offline user, licences, packages, saves that survive a kill at any step, text entry dialog | Speech is silent; the dialog and relaunch are untested live |\n| Network | Offline by design: the title cannot reach the network | – |\n| Files and streaming | Archives and streamed data read, zlib and BCPack decoded in parallel | Loading is limited by writes into title memory |\n| Input | XInput pads, keyboard, keyboard stand-in pad | Trigger rumble |\n| Audio | Menu, video and loading sound; XMA voices and Opus streams decode | Reverb is silent; Opus results unverified against the title |\n| GPU: menus | Draws, compute and presentation on host D3D12; only changed title memory is copied | Frame pacing drifts on one screen in release builds |\n| GPU: world | The scene is drawn and presented: mesh pipelines, indirect execution, views the shaders pick from the heap themselves, title memory read by address, depth written from compute, lists that wait for values other queues write, textures made when a shader first reads them, pipelines pre-built or made by worker threads and kept on disk, depth bounds on supporting adapters (synthetic tests) | The title's ray-tracing structures are never built (no ray-traced shadows or indirect light in the intro cutscene); about 1 s a frame; draws of untranslated shaders are dropped; real queries, HDR and scaling are missing |\n| Shaders | Console GPU code recompiled to DXIL, ahead of time (`translate --cache`) or at first use, cached on disk. Menus: all. World: all but under 300 of 24,387 programs | Merged geometry stages (195 programs) and under 100 others; fused multiply-adds follow the host GPU; some compute programs need a GPU with 64-lane waves |\n| Textures | Console tiled layouts and detiling for the modes the title uses | Render-target metadata planes |\n| Series S mode | Menus, loading and the world run with the PC upscaler (`VICTORY_FIDELITYFX_DIR`, about 1 s a frame) | The title's own upscaler DLLs: six of their passes are untranslated, so their picture is wrong |",
    "boot_prs": [
     {
+     "number": 3906,
+     "title": "Crash reports say what a known title stop means",
+     "url": "https://github.com/Marvisak/VIctory/pull/3906",
+     "user": "MannA-001",
+     "created": "2026-11-30T18:33:04Z",
+     "draft": false
+    },
+    {
+     "number": 3902,
+     "title": "Fix 5 easy merge-candidate PRs: docs, GPU timing, HLE (2), XMA",
+     "url": "https://github.com/Marvisak/VIctory/pull/3902",
+     "user": "arpitgoswami",
+     "created": "2026-11-30T16:39:30Z",
+     "draft": false
+    },
+    {
+     "number": 3890,
+     "title": "XMA: honor the next packet's first-frame offset",
+     "url": "https://github.com/Marvisak/VIctory/pull/3890",
+     "user": "0xque",
+     "created": "2026-11-30T13:29:59Z",
+     "draft": false
+    },
+    {
      "number": 3880,
      "title": "Warn once when title descriptor slots exceed host heap",
      "url": "https://github.com/Marvisak/VIctory/pull/3880",
@@ -708,146 +732,98 @@
      "user": "Sal-zinho",
      "created": "2026-11-29T17:59:29Z",
      "draft": false
-    },
-    {
-     "number": 3847,
-     "title": "xtask: frames, a run's frame time from its log and an A/B of runs",
-     "url": "https://github.com/Marvisak/VIctory/pull/3847",
-     "user": "kilolimaVI",
-     "created": "2026-11-29T15:30:24Z",
-     "draft": false
-    },
-    {
-     "number": 3841,
-     "title": "GPU: CreateDerivedPipelineStateX patches stream state",
-     "url": "https://github.com/Marvisak/VIctory/pull/3841",
-     "user": "kotekompotek",
-     "created": "2026-11-29T14:21:18Z",
-     "draft": false
-    },
-    {
-     "number": 3835,
-     "title": "Fix divide-by-zero crash when FidelityFX returns 0 jitter phase count",
-     "url": "https://github.com/Marvisak/VIctory/pull/3835",
-     "user": "dogan-hizlan",
-     "created": "2026-11-29T12:40:16Z",
-     "draft": false
-    },
-    {
-     "number": 3830,
-     "title": "Shaders: in the console flow, a lane-mask join takes no lane from an edge that brings a descriptor's address or format (on #439)",
-     "url": "https://github.com/Marvisak/VIctory/pull/3830",
-     "user": "redNSF",
-     "created": "2026-11-29T12:08:39Z",
-     "draft": false
-    },
-    {
-     "number": 3818,
-     "title": "Tests: cover sparse BVH reads and BC7 and 3D texture copies",
-     "url": "https://github.com/Marvisak/VIctory/pull/3818",
-     "user": "yuniskh",
-     "created": "2026-11-29T03:21:36Z",
-     "draft": false
-    },
-    {
-     "number": 3794,
-     "title": "Formats: keep each XMA FFT point together",
-     "url": "https://github.com/Marvisak/VIctory/pull/3794",
-     "user": "andrewpozdnakov7-jpg",
-     "created": "2026-11-28T21:21:02Z",
-     "draft": false
     }
    ],
    "reports": [
     {
      "kind": "comment",
-     "title": "Comment on #3874",
-     "url": "https://github.com/Marvisak/VIctory/pull/3874#issuecomment-7278722064",
-     "user": "Auroraooy",
-     "created": "2026-11-30T12:38:33Z",
+     "title": "Comment on #3894",
+     "url": "https://github.com/Marvisak/VIctory/issues/3894#issuecomment-7298561215",
+     "user": "jayavarunarun-ctrl",
+     "created": "2026-12-01T02:23:24Z",
      "image": false,
-     "text": "Turing data point for this probe, from an RTX 2080 Ti. Same qualitative result as your 3070 Ti, with one difference in how the cross-lane-op forms compare to the no-op form. **Machine**: RTX 2080 Ti 11 GB (Turing, SM 6.6 only via Agility SD…"
+     "text": "> Huge thanks to [@abdellahgh01](https://github.com/abdellahgh01) for getting the RX 580 build booting and setting the baseline! Building directly on top of your RX 580 fork (`README-RX580`), we eliminated the Xbox Series S unified-memory c…"
+    },
+    {
+     "kind": "comment",
+     "title": "Comment on #3570",
+     "url": "https://github.com/Marvisak/VIctory/issues/3570#issuecomment-7298516639",
+     "user": "jayavarunarun-ctrl",
+     "created": "2026-12-01T02:21:02Z",
+     "image": false,
+     "text": "> I tested an experimental AMD fork build based on `4eb6cfd` on Windows with a Ryzen 7 5700X3D and Radeon RX 7900 GRE 16 GB. The patch set combines write-combined buffer retention on the GPU, upload-fill forwarding and placed-copy ordering,…"
+    },
+    {
+     "kind": "comment",
+     "title": "Comment on #3042",
+     "url": "https://github.com/Marvisak/VIctory/pull/3042#issuecomment-7296698626",
+     "user": "101Leafy",
+     "created": "2026-12-01T00:45:15Z",
+     "image": false,
+     "text": "Pushed 249252552f for the rest of the static review: 1. Clippy: the line it flagged is gone since the rewrite, and `clippy -D warnings` passes on the crate. 2. `near()` skips any place below 0x10000, so a block is never reserved at a null b…"
     },
     {
      "kind": "comment",
      "title": "Comment on #1633",
-     "url": "https://github.com/Marvisak/VIctory/issues/1633#issuecomment-7277859599",
-     "user": "cobrajet302gt",
-     "created": "2026-11-30T12:02:25Z",
-     "image": false,
-     "text": "claim: we merged #1849 into our #189 base; kernel trace says it introduced a read-AV class on the strided walk, and reverting it (single factor) removes the class. **Finding (boots 69-70, single factor:** revert of the `pr1849` merge, `watc…"
-    },
-    {
-     "kind": "comment",
-     "title": "Comment on #3399",
-     "url": "https://github.com/Marvisak/VIctory/pull/3399#issuecomment-7275428374",
-     "user": "urattems",
-     "created": "2026-11-30T10:19:10Z",
-     "image": false,
-     "text": "Tested on Windows 11 (RTX 5070, driver 621.14): the build works and the prompts show in game. - **Builds and tests pass.** Release build (MSVC, the pinned toolchain) is fine. The `file_patch` test passes, and so do the `victory-formats` and…"
-    },
-    {
-     "kind": "comment",
-     "title": "Comment on #3851",
-     "url": "https://github.com/Marvisak/VIctory/issues/3851#issuecomment-7274701524",
-     "user": "MannA-001",
-     "created": "2026-11-30T09:47:59Z",
-     "image": false,
-     "text": "Follow-up to the comparison above: #2461 and #3518 stacked and made into one mechanism, so they can go in together without either author rebasing. @lhnizdo @danielibabet, this is your work. Take any of it into your PRs, or tell me what's wr…"
-    },
-    {
-     "kind": "comment",
-     "title": "Comment on #3635",
-     "url": "https://github.com/Marvisak/VIctory/pull/3635#issuecomment-7274700060",
-     "user": "TG0000",
-     "created": "2026-11-30T09:47:55Z",
-     "image": false,
-     "text": "Thank you, this is a careful measurement, and flipping both states inside one run is a better method than ours (separate runs). It fits what we see: on a card-bound scene the gain is small, as you measured (40.4 → 40.1 ms). Our own figure w…"
-    },
-    {
-     "kind": "comment",
-     "title": "Comment on #3856",
-     "url": "https://github.com/Marvisak/VIctory/pull/3856#issuecomment-7274510257",
-     "user": "MannA-001",
-     "created": "2026-11-30T09:39:34Z",
-     "image": false,
-     "text": "@cobrajet302gt Thanks, that run was the right catch. The quit path does trip the title's check that its watchdog thread is alive. `8e4be78` now pauses the watchdog instead of stopping it. Each round of the watchdog reads three bytes next to…"
-    },
-    {
-     "kind": "comment",
-     "title": "Comment on #2472",
-     "url": "https://github.com/Marvisak/VIctory/pull/2472#issuecomment-7274281442",
-     "user": "xianyu408",
-     "created": "2026-11-30T09:29:37Z",
-     "image": false,
-     "text": "A-B measurement of this branch against the other approach, same card, same data and shader cache (RX 6700 XT 12 GB, RDNA2, Series S profile, 1080p output). All three builds are upstream `main` plus one change, so the numbers compare like fo…"
-    },
-    {
-     "kind": "comment",
-     "title": "Comment on #3197",
-     "url": "https://github.com/Marvisak/VIctory/pull/3197#issuecomment-7274105717",
-     "user": "xianyu408",
-     "created": "2026-11-30T09:21:55Z",
-     "image": false,
-     "text": "A-B measurement on AMD (RX 6700 XT 12 GB, RDNA2), built from this branch, Series S profile, 1080p output, same shader cache and data directory for both runs; the only difference is the variable. | run | frame time (median of samples) | GPU …"
-    },
-    {
-     "kind": "comment",
-     "title": "Comment on #1633",
-     "url": "https://github.com/Marvisak/VIctory/issues/1633#issuecomment-7273960632",
+     "url": "https://github.com/Marvisak/VIctory/issues/1633#issuecomment-7295497336",
      "user": "Headache3318",
-     "created": "2026-11-30T09:15:45Z",
+     "created": "2026-11-30T23:45:47Z",
      "image": false,
-     "text": "Cross-venue corroboration for the stale-host-view class above (RTX 4090, bare Proton, same title version): our `crashes.log` holds three records today of ONE site — all `0xc0000005` **writes to 0x0** at the same module RVA, with an identica…"
+     "text": "`done:` minidump question — Proton-side writer DOES land non-zero dumps here, so your split stands: on this box's `home/data/<title>/temp/` the last 9 `.dmp` files are **6 non-zero (340–463 KB) + 3 zero-byte** across Nov 28–30 deaths. So a …"
     },
     {
      "kind": "comment",
-     "title": "Comment on #3876",
-     "url": "https://github.com/Marvisak/VIctory/issues/3876#issuecomment-7273816400",
-     "user": "xianyu408",
-     "created": "2026-11-30T09:09:28Z",
+     "title": "Comment on #3917",
+     "url": "https://github.com/Marvisak/VIctory/pull/3917#issuecomment-7295437391",
+     "user": "passerbyyhx",
+     "created": "2026-11-30T23:42:37Z",
      "image": false,
-     "text": "Independent confirmation from the AMD side, same shape of numbers. RX 6700 XT 12 GB, Series S profile, 1080p output, our fork of this tree: - about 3,400 indirect calls a frame; GPU time 67-77 ms of a 196 ms frame, card 90%+ busy; - a shado…"
+     "text": "Native Windows MSVC comparison of `3aeb893dcdd5cb0db10f389b95a01c8e5ddc3ac3` and parent `63bcca43c6a00a758510398fa43096ce7e4f7df0`: - On RTX 4090 Laptop, I dispatched the same guest shader with 11 dynamic Wave32 selectors and checked every …"
+    },
+    {
+     "kind": "comment",
+     "title": "Comment on #3658",
+     "url": "https://github.com/Marvisak/VIctory/pull/3658#issuecomment-7295122207",
+     "user": "passerbyyhx",
+     "created": "2026-11-30T23:26:35Z",
+     "image": false,
+     "text": "I measured retained container capacity and Windows process memory at `7055bdedc1823d31141737f7d6e3de108cbd97ff` against its parent `63bcca43c6a00a758510398fa43096ce7e4f7df0`. Five alternating pairs of fresh processes interned and translated…"
+    },
+    {
+     "kind": "comment",
+     "title": "Comment on #3904",
+     "url": "https://github.com/Marvisak/VIctory/pull/3904#issuecomment-7295050667",
+     "user": "passerbyyhx",
+     "created": "2026-11-30T23:22:55Z",
+     "image": false,
+     "text": "Native Intel + NVIDIA laptop check on `2b34bd38f4e7ff50224f4b08d40e29628ff7fe2c` and its parent `63bcca43c6a00a758510398fa43096ce7e4f7df0`. I created the devices through both production entry points (GPU runtime and shader host), queried ea…"
+    },
+    {
+     "kind": "comment",
+     "title": "Comment on #3642",
+     "url": "https://github.com/Marvisak/VIctory/pull/3642#issuecomment-7295049963",
+     "user": "passerbyyhx",
+     "created": "2026-11-30T23:22:53Z",
+     "image": false,
+     "text": "At `1e7176ae20748131b4c0f89c1fe82ef3821351f6` I checked the actual heap type and shader contents of the stride, mark, address and title-page tables on Intel UHD Graphics (8086:a788), in addition to RTX 4090 Laptop and WARP. On the Intel ada…"
+    },
+    {
+     "kind": "comment",
+     "title": "Comment on #3862",
+     "url": "https://github.com/Marvisak/VIctory/pull/3862#issuecomment-7295017404",
+     "user": "passerbyyhx",
+     "created": "2026-11-30T23:21:15Z",
+     "image": false,
+     "text": "Pixel check on `4134064bc4ff1cad92bb42262ea32418282c2473` with an RTX 4090 Laptop GPU and Microsoft WARP. Both candidate vertex buffers were bound at once. The declared root table selected a left-hand triangle, while the undeclared pointer …"
+    },
+    {
+     "kind": "comment",
+     "title": "Comment on #3853",
+     "url": "https://github.com/Marvisak/VIctory/pull/3853#issuecomment-7295016747",
+     "user": "passerbyyhx",
+     "created": "2026-11-30T23:21:13Z",
+     "image": false,
+     "text": "I checked on-disk recovery across two keys on `a76b2fbdc6e5cf86a3792644d954808e46f7c8d6` using 12 concurrent callers and an injected first-conversion failure. Conversions for the two keys overlapped. The base ran 6 conversions per key; this…"
     }
    ],
    "evidence": {},
@@ -1189,42 +1165,84 @@
     }
    ],
    "reachable": true,
-   "stars": 8902,
-   "forks": 1247,
-   "pushed_at": "2026-11-30T13:12:22Z",
+   "stars": 8938,
+   "forks": 1250,
+   "pushed_at": "2026-12-01T03:52:56Z",
    "created_at": "2026-11-20T20:03:21Z",
    "url": "https://github.com/xcl-dev/xcl",
    "description": "Xbox Series compatibility layer for Windows - runs console game code natively, reimplements the console system libraries and recompiles RDNA2 shaders to DXIL",
    "activity_24h": [
-    30,
-    2,
+    26,
+    1,
+    1,
+    0,
+    0,
     4,
-    8,
-    6,
-    1,
-    0,
-    10,
-    3,
-    20,
     0,
     0,
-    5,
-    20,
-    33,
-    17,
+    0,
+    0,
+    0,
     1,
     0,
     0,
-    3,
+    4,
+    0,
+    0,
     1,
+    0,
+    1,
+    0,
     0,
     0,
     0
    ],
    "activity_capped": false,
-   "open_prs": 1668,
-   "contributors": 181,
+   "open_prs": 1658,
+   "contributors": 183,
    "commits": [
+    {
+     "sha": "d0832e6",
+     "url": "https://github.com/xcl-dev/xcl/commit/d0832e614fa7d6ae027bb4feb27ccb9121f54a8f",
+     "date": "2026-11-30T23:17:41Z",
+     "message": "D3D12.X: XCL_DUMP_ON=<file> dumps the next frames each time the file appears (#3458)"
+    },
+    {
+     "sha": "86e86fc",
+     "url": "https://github.com/xcl-dev/xcl/commit/86e86fcb33f94fa5d0c809d9b50af7b84bf49cce",
+     "date": "2026-11-30T20:58:04Z",
+     "message": "Merge pull request #3485 from Foniass/discord-mirror"
+    },
+    {
+     "sha": "ff0c364",
+     "url": "https://github.com/xcl-dev/xcl/commit/ff0c364b3de011c13ed45865480c21918a79ec89",
+     "date": "2026-11-30T18:43:48Z",
+     "message": "Merge pull request #1230 from rison1337/codex/smem-component-alignment"
+    },
+    {
+     "sha": "579efb7",
+     "url": "https://github.com/xcl-dev/xcl/commit/579efb722937154bffe7674c16a002f9fa72dc93",
+     "date": "2026-11-30T18:43:25Z",
+     "message": "Merge pull request #1194 from b3IKK/recomp/image-store-d16-sint"
+    },
+    {
+     "sha": "209e757",
+     "url": "https://github.com/xcl-dev/xcl/commit/209e757390a122700d61c3a02751e409a38dbc1c",
+     "date": "2026-11-30T18:43:01Z",
+     "message": "Merge pull request #235 from ofc0urse/fix/xgameruntime-init-failure"
+    },
+    {
+     "sha": "abec7ce",
+     "url": "https://github.com/xcl-dev/xcl/commit/abec7ce9ee2f25efe8c089ca4128ddf171c37afa",
+     "date": "2026-11-30T18:01:35Z",
+     "message": "Merge pull request #3513 from Pipodi/resinfo-d16-fix"
+    },
+    {
+     "sha": "44de0fc",
+     "url": "https://github.com/xcl-dev/xcl/commit/44de0fcf4d1bb0a548c4492bb4707d6791931a3d",
+     "date": "2026-11-30T15:14:49Z",
+     "message": "Scripts: mirror the testing feed into Discord from GitHub Actions"
+    },
     {
      "sha": "9dfbe3e",
      "url": "https://github.com/xcl-dev/xcl/commit/9dfbe3ea6653a9c76ef3ea0d66187a4b5407483b",
@@ -1250,6 +1268,12 @@
      "message": "Merge pull request #2955 from thisguyStan/d3d12x/presentx-timers"
     },
     {
+     "sha": "466b75c",
+     "url": "https://github.com/xcl-dev/xcl/commit/466b75c54d3e28b3895c491b1ccef43b38f2db4d",
+     "date": "2026-11-30T06:39:15Z",
+     "message": "Tests: name the trailing VGPRs in the D16 resinfo kernel test"
+    },
+    {
      "sha": "d52ff48",
      "url": "https://github.com/xcl-dev/xcl/commit/d52ff48caade1f5350d513bfffd370396dadfeb6",
      "date": "2026-11-30T05:16:21Z",
@@ -1266,58 +1290,50 @@
      "url": "https://github.com/xcl-dev/xcl/commit/08632cf6835fe310af9a0faed36faff1525a035f",
      "date": "2026-11-30T04:55:50Z",
      "message": "Recompiler: enable split-wave64 mask exchange elision and batching for mesh shaders"
-    },
-    {
-     "sha": "b3569d6",
-     "url": "https://github.com/xcl-dev/xcl/commit/b3569d68ef72341b6a9239e0185f6595ad9de08b",
-     "date": "2026-11-30T04:55:46Z",
-     "message": "Recompiler: elide and batch split-wave64 mask exchanges"
-    },
-    {
-     "sha": "b5973e3",
-     "url": "https://github.com/xcl-dev/xcl/commit/b5973e3e74f064d5d2919b7b9f6559c522af7581",
-     "date": "2026-11-30T04:55:12Z",
-     "message": "DXIL: share the carry window for flat reads with zero high bases"
-    },
-    {
-     "sha": "644b518",
-     "url": "https://github.com/xcl-dev/xcl/commit/644b51888c19cdb641f3603d6bc38853fd7cc449",
-     "date": "2026-11-30T04:55:09Z",
-     "message": "DXIL: reuse descriptor window checks across scalar buffer loads"
-    },
-    {
-     "sha": "f80cc55",
-     "url": "https://github.com/xcl-dev/xcl/commit/f80cc557c3a03f5d8ab7ff3c3eb2424af02ff16f",
-     "date": "2026-11-30T04:55:05Z",
-     "message": "dxil: skip xcl_rodata probes when program has no s_getpc_b64"
-    },
-    {
-     "sha": "1183cd4",
-     "url": "https://github.com/xcl-dev/xcl/commit/1183cd4379bfe00faca8b837d7e69da08cb26f03",
-     "date": "2026-11-30T04:53:32Z",
-     "message": "Merge pull request #2571 from Kalmarv/direct-ps-local-masks"
-    },
-    {
-     "sha": "b9d5b25",
-     "url": "https://github.com/xcl-dev/xcl/commit/b9d5b2527db18222c754f5e3c147de495494a4a5",
-     "date": "2026-11-30T04:49:06Z",
-     "message": "Merge pull request #2070 from thisguyStan/shaders/offline-builds-runtime-stack"
-    },
-    {
-     "sha": "f4ee8ac",
-     "url": "https://github.com/xcl-dev/xcl/commit/f4ee8ac5f934d431b5b112df1f7293027f0ed9ff",
-     "date": "2026-11-30T04:43:09Z",
-     "message": "Recompiler: direct PS compares skip the per-quad mask where no helper bit is read"
-    },
-    {
-     "sha": "f3bb664",
-     "url": "https://github.com/xcl-dev/xcl/commit/f3bb66496801c6c710d7c1fd82d75dc776e389e4",
-     "date": "2026-11-30T04:27:12Z",
-     "message": "Merge pull request #2123 from Kalmarv/direct-split-atomic-add"
     }
    ],
    "status": "| **A newer retail game** | 🚧 | its 3D world loads and is visible, with some graphical artifacts; runs at ~5 fps there; on AMD GPUs use the [`amd-dev`](https://github.com/xcl-dev/xcl/tree/amd-dev) branch | unstable; some graphical artifacts |",
    "boot_prs": [
+    {
+     "number": 3556,
+     "title": "Shaders: under Wine a pipeline loaded from its blob keeps that blob",
+     "url": "https://github.com/xcl-dev/xcl/pull/3556",
+     "user": "Royalflamejlh",
+     "created": "2026-12-01T02:53:42Z",
+     "draft": true
+    },
+    {
+     "number": 3551,
+     "title": "Tests: XMA voice tests no longer race on the shared decode counters",
+     "url": "https://github.com/xcl-dev/xcl/pull/3551",
+     "user": "BBareth",
+     "created": "2026-11-30T23:06:07Z",
+     "draft": false
+    },
+    {
+     "number": 3550,
+     "title": "D3D12.X: download block-compressed texture mip tails",
+     "url": "https://github.com/xcl-dev/xcl/pull/3550",
+     "user": "BBareth",
+     "created": "2026-11-30T22:48:08Z",
+     "draft": false
+    },
+    {
+     "number": 3549,
+     "title": "D3D12.X: leave uncommitted pages out when publishing a texture download",
+     "url": "https://github.com/xcl-dev/xcl/pull/3549",
+     "user": "BBareth",
+     "created": "2026-11-30T22:48:05Z",
+     "draft": false
+    },
+    {
+     "number": 3527,
+     "title": "D3D12.X: a new texture leaves the undefined layout from its creation state",
+     "url": "https://github.com/xcl-dev/xcl/pull/3527",
+     "user": "afpruivo",
+     "created": "2026-11-30T13:54:34Z",
+     "draft": true
+    },
     {
      "number": 3522,
      "title": "D3D12.X: a ray-tracing build's scratch gets window tiles of its own",
@@ -1373,106 +1389,98 @@
      "user": "Foniass",
      "created": "2026-11-30T00:10:08Z",
      "draft": false
-    },
-    {
-     "number": 3457,
-     "title": "xcl-menu: a themed menu for a controller that starts games with xcl run",
-     "url": "https://github.com/xcl-dev/xcl/pull/3457",
-     "user": "ArtuArtaza",
-     "created": "2026-11-29T20:05:06Z",
-     "draft": true
     }
    ],
    "reports": [
     {
      "kind": "comment",
-     "title": "Comment on #2456",
-     "url": "https://github.com/xcl-dev/xcl/issues/2456#issuecomment-7279496402",
-     "user": "Hash-0x",
-     "created": "2026-11-30T13:11:57Z",
+     "title": "Comment on #3426",
+     "url": "https://github.com/xcl-dev/xcl/pull/3426#issuecomment-7300205739",
+     "user": "Foniass",
+     "created": "2026-12-01T03:55:48Z",
      "image": false,
-     "text": "On item 2: on this hardware a UNORM SRV on a concrete `R8G8B8A8_UNORM_SRGB` texture is valid, so current `main` is not doing anything undefined here. What differs is the space the planes are blended in. I did not run XCL. I reproduced the c…"
+     "text": "merge-check base: d0832e614fa7d6ae027bb4feb27ccb9121f54a8f head: b243d81ceebef6e784e086e2981ad975d53725af merge: clean build: cargo build --workspace -> ok tests: cargo test --workspace --no-fail-fast -- --test-threads=4 -> 2891 passed, 0 f…"
     },
     {
      "kind": "comment",
-     "title": "Comment on #3368",
-     "url": "https://github.com/xcl-dev/xcl/pull/3368#issuecomment-7279483860",
-     "user": "Edgaras0404",
-     "created": "2026-11-30T13:11:26Z",
+     "title": "Comment on #665",
+     "url": "https://github.com/xcl-dev/xcl/pull/665#issuecomment-7300188663",
+     "user": "Foniass",
+     "created": "2026-12-01T03:54:46Z",
      "image": false,
-     "text": "**Tested** - **Hardware & OS:** AMD Radeon RX 6700 XT (RDNA2, driver `32.0.21045.29003`), AMD Ryzen 5 5600X 6-Core Processor, Windows 10 Pro 22H2 (build 19045) - **Toolchain & build:** `rustc 1.100.1 (20ddd0171 2026-11-25)`, `dxcompiler 1.9…"
+     "text": "**Triage (#1607)** – head 31978f6 No open or merged PR imports saves from another platform. The import is opt-in (`XCL_IMPORT_SAVE`) and runs once per process from `open_provider`, writing through the existing `gamesave::apply`. No game dat…"
     },
     {
      "kind": "comment",
-     "title": "Comment on #3516",
-     "url": "https://github.com/xcl-dev/xcl/pull/3516#issuecomment-7279473949",
-     "user": "BBareth",
-     "created": "2026-11-30T13:11:02Z",
+     "title": "Comment on #644",
+     "url": "https://github.com/xcl-dev/xcl/pull/644#issuecomment-7300148687",
+     "user": "Foniass",
+     "created": "2026-12-01T03:52:22Z",
      "image": false,
-     "text": "Test report: a game run of this PR's head on current `main`, as announced in my merge check above. - **Tree:** `main` 9dfbe3ea merged with this PR's head 0dfcbd5e (local merge 18e61220, clean), release build, nothing else on top. - **Hardwa…"
+     "text": "**Triage (#1607)** – head 9c1eb16 #618 works on the same issue (#577) but on its second case, creating files or directories beneath an existing virtual file (`check_parent_types` in `prepare_write` / `create_dir`). This PR covers the first …"
     },
     {
      "kind": "comment",
-     "title": "Comment on #505",
-     "url": "https://github.com/xcl-dev/xcl/issues/505#issuecomment-7279396201",
-     "user": "Gevroska",
-     "created": "2026-11-30T13:07:46Z",
+     "title": "Comment on #640",
+     "url": "https://github.com/xcl-dev/xcl/pull/640#issuecomment-7300130809",
+     "user": "Foniass",
+     "created": "2026-12-01T03:51:18Z",
      "image": false,
-     "text": "@KDenKC I repeated the cold-cache test on my RTX 3080 10 GB with an instrumented build of `d52ff48c`. I used `XCL_DIRECT_DXIL=1`, started with an empty XCL cache, and kept the NVIDIA driver cache. The run reached the loading spinner, then w…"
+     "text": "**Triage (#1607)** – head 5d6fac8 #2385 tackles the same problem, video memory filling up with title textures, a different way: it leaves the top mips of new sampled textures unmapped once VRAM use passes 75 %. This PR evicts CPU-filled tex…"
     },
     {
      "kind": "comment",
-     "title": "Comment on #3505",
-     "url": "https://github.com/xcl-dev/xcl/pull/3505#issuecomment-7279282847",
-     "user": "saintwolf",
-     "created": "2026-11-30T13:02:56Z",
+     "title": "Comment on #3419",
+     "url": "https://github.com/xcl-dev/xcl/pull/3419#issuecomment-7300125711",
+     "user": "Foniass",
+     "created": "2026-12-01T03:50:59Z",
      "image": false,
-     "text": "merge-check base: 9dfbe3ea6653a9c76ef3ea0d66187a4b5407483b head: 12713ec6a4f0f87320f7ee7206d64796ec69421f merge: clean build: cargo build --workspace -> ok tests: cargo test --workspace --no-fail-fast -- --test-threads=4 -> 2886 passed, 3 f…"
+     "text": "merge-check base: d0832e614fa7d6ae027bb4feb27ccb9121f54a8f head: fb594f1539b4bd4796d9801782af247bbfab0582 merge: clean build: cargo build --workspace -> ok tests: cargo test --workspace --no-fail-fast -- --test-threads=4 -> 2892 passed, 0 f…"
     },
     {
      "kind": "comment",
-     "title": "Comment on #3067",
-     "url": "https://github.com/xcl-dev/xcl/issues/3067#issuecomment-7279236050",
-     "user": "Royalflamejlh",
-     "created": "2026-11-30T13:00:56Z",
+     "title": "Comment on #635",
+     "url": "https://github.com/xcl-dev/xcl/pull/635#issuecomment-7300112615",
+     "user": "Foniass",
+     "created": "2026-12-01T03:50:13Z",
      "image": false,
-     "text": "@ClosetPie107 thank you. The `bind` test that still crashed was the test's own submit, not another path in XCL: it adopts its list and then calls `ExecuteCommandLists` on a plain PC queue. It takes the guard there now, in #3492 (`c817f425`)…"
+     "text": "**Triage (#1607)** – head 10ffbd9 No open or merged PR makes the same change. #1133 (merged) requires title, seconds and frames in the smoke blocks, and #1103 (open) requires peak commit. Neither covers `device removals` / `crashes`, which …"
     },
     {
      "kind": "comment",
-     "title": "Comment on #1194",
-     "url": "https://github.com/xcl-dev/xcl/pull/1194#issuecomment-7279235788",
-     "user": "Edgaras0404",
-     "created": "2026-11-30T13:00:55Z",
+     "title": "Comment on #3357",
+     "url": "https://github.com/xcl-dev/xcl/pull/3357#issuecomment-7300065476",
+     "user": "Foniass",
+     "created": "2026-12-01T03:47:26Z",
      "image": false,
-     "text": "**Tested** - **Hardware & OS:** AMD Radeon RX 6700 XT (RDNA2, driver `32.0.21045.29003`), AMD Ryzen 5 5600X 6-Core Processor, Windows 10 Pro 22H2 (build 19045) - **Toolchain & build:** `rustc 1.100.1 (20ddd0171 2026-11-25)`, `dxcompiler 1.9…"
+     "text": "Review (head cd7e1158, diff read, not a merge-check: the `PR description` check fails, so not built or run here yet): - **The smoke block names bf03c4b3, a commit from before the rebase** (the head is cd7e1158), which is why `PR description…"
     },
     {
      "kind": "comment",
-     "title": "Comment on #3492",
-     "url": "https://github.com/xcl-dev/xcl/pull/3492#issuecomment-7279201180",
-     "user": "Royalflamejlh",
-     "created": "2026-11-30T12:59:27Z",
+     "title": "Comment on #3362",
+     "url": "https://github.com/xcl-dev/xcl/pull/3362#issuecomment-7300065118",
+     "user": "Foniass",
+     "created": "2026-12-01T03:47:25Z",
      "image": false,
-     "text": "@ClosetPie107 thank you, that is the run this needed. `bind::tests::execute_indirect_reads_the_arguments_written_before_it` crashes the same way here on NVIDIA at `19e8fd50`. It is the test's own submit: it adopts its list (to record as XCL…"
+     "text": "Review (head dd7a190a, diff read, not a merge-check: CI is red (the `pipeline_library` race #3221 fixed), so not built or run here yet): - **Merged onto current main, this breaks HLSL compilation of biased comparison samples on arrays.** Si…"
     },
     {
      "kind": "comment",
-     "title": "Comment on #1601",
-     "url": "https://github.com/xcl-dev/xcl/pull/1601#issuecomment-7279144694",
-     "user": "thehollowedone",
-     "created": "2026-11-30T12:57:02Z",
+     "title": "Comment on #3429",
+     "url": "https://github.com/xcl-dev/xcl/pull/3429#issuecomment-7300019023",
+     "user": "Foniass",
+     "created": "2026-12-01T03:44:39Z",
      "image": false,
-     "text": "merge-check base: 9dfbe3ea6653a9c76ef3ea0d66187a4b5407483b head: 0003178b8c8bd642a8916b4687e8698a5afe99cc merge: clean (local merge tree 16667840d8df2e49d4476d7626c7272873ec7fa0) build: cargo build --workspace --offline --locked -> ok tests…"
+     "text": "merge-check base: d0832e614fa7d6ae027bb4feb27ccb9121f54a8f head: 06c0be7d4610113b51f969bc189976b3209bc6e1 merge: clean build: cargo build --workspace -> ok tests: cargo test --workspace --no-fail-fast -- --test-threads=4 -> 2891 passed, 1 f…"
     },
     {
      "kind": "comment",
-     "title": "Comment on #3513",
-     "url": "https://github.com/xcl-dev/xcl/pull/3513#issuecomment-7279079764",
-     "user": "saintwolf",
-     "created": "2026-11-30T12:54:11Z",
+     "title": "Comment on #3351",
+     "url": "https://github.com/xcl-dev/xcl/pull/3351#issuecomment-7300009099",
+     "user": "Foniass",
+     "created": "2026-12-01T03:44:03Z",
      "image": false,
-     "text": "merge-check base: 9dfbe3ea6653a9c76ef3ea0d66187a4b5407483b head: 466b75c54d3e28b3895c491b1ccef43b38f2db4d merge: clean build: cargo build --workspace -> ok tests: cargo test --workspace --no-fail-fast -- --test-threads=4 -> 2886 passed, 0 f…"
+     "text": "Review (head b68b6e2b, diff read, not a merge-check; it conflicts with main, so not built or run): - **Needs a rebase, not superseded.** The only conflict is the new test at the end of `heap_bounds_tests` in `lower_image.rs`, where #2060 (3…"
     }
    ],
    "evidence": {},
@@ -1975,314 +1983,298 @@
     }
    ],
    "reachable": true,
-   "stars": 3658,
-   "forks": 764,
-   "pushed_at": "2026-11-30T13:08:02Z",
+   "stars": 3874,
+   "forks": 824,
+   "pushed_at": "2026-12-01T03:54:46Z",
    "created_at": "2026-11-23T23:54:39Z",
    "url": "https://github.com/ProjectLeonida/mandy",
    "description": "A continuation of Leonida, the Xbox > PC port interface for GTA VI",
    "activity_24h": [
-    7,
-    34,
-    27,
-    23,
-    8,
-    49,
-    14,
-    7,
+    6,
+    5,
+    5,
+    4,
     12,
-    1,
-    3,
-    9,
-    9,
-    8,
-    1,
-    5,
-    5,
-    5,
-    3,
+    16,
+    16,
+    14,
+    12,
+    26,
+    13,
+    13,
+    40,
     15,
-    15,
+    12,
+    9,
+    14,
+    12,
+    6,
     10,
-    5,
-    8
+    8,
+    3,
+    6,
+    6
    ],
    "activity_capped": false,
-   "open_prs": 716,
-   "contributors": 423,
+   "open_prs": 712,
+   "contributors": 420,
    "commits": [
     {
-     "sha": "f9f3ec4",
-     "url": "https://github.com/ProjectLeonida/mandy/commit/f9f3ec4c68de13f0fe167f7619072613ba77d1c8",
-     "date": "2026-11-30T12:57:06Z",
-     "message": "README: the RX 6800's frame rates, the indexed heap spans, prompts picked at the start and where shaders still stutter"
+     "sha": "9d231d3",
+     "url": "https://github.com/ProjectLeonida/mandy/commit/9d231d373cc39eae98995e8591341385dc48b921",
+     "date": "2026-12-01T03:54:27Z",
+     "message": "Lists' scratch in the card's memory with the budget-sized pool measured: the frame 1.87 ms shorter here"
     },
     {
-     "sha": "8b46b96",
-     "url": "https://github.com/ProjectLeonida/mandy/commit/8b46b96ceee882b0b46f1f5bfb5fa5a267e1e2f6",
-     "date": "2026-11-30T12:54:56Z",
-     "message": "Findings: a steady frame's chain on the latest build; the list threads' three switches by turns again"
+     "sha": "e22a5ea",
+     "url": "https://github.com/ProjectLeonida/mandy/commit/e22a5ea7a91023ebfb3ed1be96af449df890602e",
+     "date": "2026-12-01T03:39:44Z",
+     "message": "Lists' scratch in the card's memory keeps spares to the card's budget, guards against churn, and is on again for big cards"
     },
     {
-     "sha": "497bdd0",
-     "url": "https://github.com/ProjectLeonida/mandy/commit/497bdd0391d404487a2115a9d77ec3894620f433",
-     "date": "2026-11-30T12:23:56Z",
-     "message": "Merge origin/main into next (BC7 and BCn block post-processing, measuring docs)"
+     "sha": "023043b",
+     "url": "https://github.com/ProjectLeonida/mandy/commit/023043bfe1acbcbb34ef721adae08874edb6858f",
+     "date": "2026-12-01T03:22:07Z",
+     "message": "Merge remote-tracking branch 'origin/main' into push/main-1130"
     },
     {
-     "sha": "4f21bdb",
-     "url": "https://github.com/ProjectLeonida/mandy/commit/4f21bdb49bb16f1beb875c2df58fed8bf1e4cbca",
-     "date": "2026-11-30T12:23:46Z",
-     "message": "Findings: the texture queue kept by due frame takes 1.2 ms off the textures' part of the list ahead"
+     "sha": "a69ec49",
+     "url": "https://github.com/ProjectLeonida/mandy/commit/a69ec496d114e696a06e091f241b5cd4374cb33a",
+     "date": "2026-12-01T03:20:34Z",
+     "message": "Findings: the title told at its first signal, and three frames ahead, do nothing here"
     },
     {
-     "sha": "97a7ae7",
-     "url": "https://github.com/ProjectLeonida/mandy/commit/97a7ae7f34054335f3757f071879711f98fcacf1",
-     "date": "2026-11-30T12:21:51Z",
-     "message": "Merge pull request #2715 from bobcatchris/perf/d3d12-formats-bcn-post"
+     "sha": "23767af",
+     "url": "https://github.com/ProjectLeonida/mandy/commit/23767aff86e8ab9bfe92495af511be782199cc5d",
+     "date": "2026-12-01T02:58:24Z",
+     "message": "The relay can land up to the title's first signal and tell it at once (LEONIDA_RELAY_EACH, off)"
     },
     {
-     "sha": "df15197",
-     "url": "https://github.com/ProjectLeonida/mandy/commit/df151972cc3211f843dbf129c8e3448300c7d817",
-     "date": "2026-11-30T12:21:38Z",
-     "message": "Merge pull request #2714 from bobcatchris/perf/d3d12-formats-bc7-post-luts"
+     "sha": "caceb17",
+     "url": "https://github.com/ProjectLeonida/mandy/commit/caceb1727c26ca799e4dca77c67e7197ab640877",
+     "date": "2026-12-01T02:58:22Z",
+     "message": "The amplification stage measured slower in the game: LEONIDA_MESH_AMPLIFY stays off, findings for it and the driver cache"
     },
     {
-     "sha": "8421f9b",
-     "url": "https://github.com/ProjectLeonida/mandy/commit/8421f9b95c32301c5af714482293b117aa02a1fd",
-     "date": "2026-11-30T12:17:50Z",
-     "message": "Merge pull request #2711 from MoonEyes/docs/measuring-ab-values"
+     "sha": "aee2d52",
+     "url": "https://github.com/ProjectLeonida/mandy/commit/aee2d526bf6484ec723750ee71b4914190d916ca",
+     "date": "2026-12-01T02:44:06Z",
+     "message": "Test: only_what_differs_goes_up knows that pages go up by the 4 KiB that changed (LEONIDA_TAKE_BLOCKS)"
     },
     {
-     "sha": "716fc15",
-     "url": "https://github.com/ProjectLeonida/mandy/commit/716fc15d796281d0c8370b981ffa8af7f9eb08eb",
-     "date": "2026-11-30T12:14:11Z",
-     "message": "The texture queue keeps its slots by the frame they fall due: a pass takes those without a walk over all"
+     "sha": "5b1bd68",
+     "url": "https://github.com/ProjectLeonida/mandy/commit/5b1bd688c509b950864d557f4b26a102ca76b274",
+     "date": "2026-12-01T02:37:59Z",
+     "message": "Launcher: the driver-cache note keeps the files a precompile left alone"
     },
     {
-     "sha": "ec1d858",
-     "url": "https://github.com/ProjectLeonida/mandy/commit/ec1d858463d01a2e81dc38a2e7e228066dda005a",
-     "date": "2026-11-30T12:02:52Z",
-     "message": "Findings: main's indexed heap spans take 1.6 ms off the frame here; what ends the indirect batches now"
+     "sha": "3b8b040",
+     "url": "https://github.com/ProjectLeonida/mandy/commit/3b8b040c373bd4d67d25ccaef5eac6f75cf703e7",
+     "date": "2026-12-01T02:37:59Z",
+     "message": "The amplification stage's code is built in: DXC's output of amplify.hlsl, written as Rust by tools/make_amplify_dxil.py"
     },
     {
-     "sha": "f536b3d",
-     "url": "https://github.com/ProjectLeonida/mandy/commit/f536b3d508d8a47ed58f6838f0a34a2657fb21cd",
-     "date": "2026-11-30T12:01:21Z",
-     "message": "leonida-formats: eight-byte-wide BC1/BC3/BC4/BC5 block post-processing (D3D12-FORMATS-BCN-POST-SWAR)"
+     "sha": "90c5144",
+     "url": "https://github.com/ProjectLeonida/mandy/commit/90c514437fe9ee17a8bf10e792b2361355c8e45a",
+     "date": "2026-12-01T02:28:37Z",
+     "message": "Merge pull request #2819 from TheGeogeo/d3d12-scratch-card-off"
     },
     {
-     "sha": "e5f9f3b",
-     "url": "https://github.com/ProjectLeonida/mandy/commit/e5f9f3b47a20b684458e7e1df5297d51c6f1a4cf",
-     "date": "2026-11-30T11:44:42Z",
-     "message": "leonida-formats: table-driven BC7 index residuals and packing (D3D12-FORMATS-BC7-POST-LUTS)"
+     "sha": "d921489",
+     "url": "https://github.com/ProjectLeonida/mandy/commit/d921489d19d3a22f12079a1ce639e7382333b1ca",
+     "date": "2026-12-01T02:18:46Z",
+     "message": "Merge pull request #2795 from hardly-relevant/feat/d3d12-wc-subrange-no-back"
     },
     {
-     "sha": "cac0267",
-     "url": "https://github.com/ProjectLeonida/mandy/commit/cac02673d08eabff32fe3a5475243acb80924037",
-     "date": "2026-11-30T11:35:20Z",
-     "message": "Merge origin/main into next (indexed heap buffer spans, the runtime's commit storms, measuring docs, tools)"
+     "sha": "bf19719",
+     "url": "https://github.com/ProjectLeonida/mandy/commit/bf19719ab6004c7a1d8007a8d8c6d5a565d39da0",
+     "date": "2026-12-01T02:03:57Z",
+     "message": "Merge pull request #2820 from fiestorra/fix-take-blocks-test"
     },
     {
-     "sha": "a2219a9",
-     "url": "https://github.com/ProjectLeonida/mandy/commit/a2219a9374c9f70ae24f1ff54842d9c947398b64",
-     "date": "2026-11-30T11:32:48Z",
-     "message": "Findings: night tours with and without the card's steps, the list threads and the heap pass sampled again"
+     "sha": "d87ada3",
+     "url": "https://github.com/ProjectLeonida/mandy/commit/d87ada39172204a942c41f12900de4455ef89348",
+     "date": "2026-12-01T01:55:24Z",
+     "message": "Mesh executions of one record can be launched by an amplification stage that reads the record itself (LEONIDA_MESH_AMPLIFY, off)"
     },
     {
-     "sha": "3472e6e",
-     "url": "https://github.com/ProjectLeonida/mandy/commit/3472e6e6a5942c203d0cd7eb7a25f15c1b988a25",
-     "date": "2026-11-30T11:10:50Z",
-     "message": "Placed textures found before are found again in 64 tables under shared locks (LEONIDA_PLACED_SHARDS)"
+     "sha": "b9bfae6",
+     "url": "https://github.com/ProjectLeonida/mandy/commit/b9bfae60d59466e9664d465a40303ca1d1228860",
+     "date": "2026-12-01T01:50:10Z",
+     "message": "test: only_what_differs_goes_up knows about LEONIDA_TAKE_BLOCKS"
     },
     {
-     "sha": "d367675",
-     "url": "https://github.com/ProjectLeonida/mandy/commit/d367675c705c758f731ae9eb603839a4ebb2283c",
-     "date": "2026-11-30T10:51:58Z",
-     "message": "d3d12: index heap buffer spans as slots change (on in play-nvidia)"
+     "sha": "f8ad7e2",
+     "url": "https://github.com/ProjectLeonida/mandy/commit/f8ad7e24558749098691125cb9429e84a1512118",
+     "date": "2026-12-01T01:40:18Z",
+     "message": "d3d12: lists' scratch stays in the PC's memory by default for now (D3D12-SCRATCH-CARD-OFF-BY-DEFAULT)"
     }
    ],
    "status": "",
    "boot_prs": [
     {
-     "number": 2700,
-     "title": "Linux: enable scoped copy and descriptor tracking defaults",
-     "url": "https://github.com/ProjectLeonida/mandy/pull/2700",
-     "user": "snesan821",
-     "created": "2026-11-30T06:44:05Z",
+     "number": 2814,
+     "title": "scripts: red_green.py tells a crashed compiler from a build error (TEST-RED-GREEN-COMPILER-CRASH)",
+     "url": "https://github.com/ProjectLeonida/mandy/pull/2814",
+     "user": "TheGeogeo",
+     "created": "2026-12-01T00:49:48Z",
      "draft": false
     },
     {
-     "number": 2695,
-     "title": "D3D12-FORMATS-TEXTURE-FAST-WALK: 1.22x-1.74x faster Layout::detile & tile via pre-divided u32 chunk offsets",
-     "url": "https://github.com/ProjectLeonida/mandy/pull/2695",
+     "number": 2809,
+     "title": "docs, tests: mesh shaders read the heaps from the root window; GPU fixture ms_root_heap (RT-MESH-HEAP-DOCS)",
+     "url": "https://github.com/ProjectLeonida/mandy/pull/2809",
+     "user": "ubiquitarianism",
+     "created": "2026-12-01T00:31:55Z",
+     "draft": true
+    },
+    {
+     "number": 2808,
+     "title": "docs: queue slot 31 remaps in queue order; test two deferred remaps (RT-SLOT31-QUEUE-ORDER-DOCS)",
+     "url": "https://github.com/ProjectLeonida/mandy/pull/2808",
+     "user": "ubiquitarianism",
+     "created": "2026-12-01T00:31:52Z",
+     "draft": false
+    },
+    {
+     "number": 2804,
+     "title": "scripts: game-abba.ps1 runs an in-game ABBA comparison over gate runs (D3D12-GAME-ABBA)",
+     "url": "https://github.com/ProjectLeonida/mandy/pull/2804",
+     "user": "TheGeogeo",
+     "created": "2026-12-01T00:27:55Z",
+     "draft": false
+    },
+    {
+     "number": 2802,
+     "title": "D3D12-GPU-TEXTURE-DIGEST-AES: hash a texture's memory with AES rounds (23.6 -> 108-139 GB/s in cache, 2.9x from memory)",
+     "url": "https://github.com/ProjectLeonida/mandy/pull/2802",
      "user": "bobcatchris",
-     "created": "2026-11-30T04:58:06Z",
+     "created": "2026-12-01T00:04:05Z",
      "draft": false
     },
     {
-     "number": 2694,
-     "title": "D3D12-PIPELINE-CREATE-LOCK-AMD: serialize driver PSO creation on AMD",
-     "url": "https://github.com/ProjectLeonida/mandy/pull/2694",
-     "user": "bobcatchris",
-     "created": "2026-11-30T04:53:40Z",
+     "number": 2801,
+     "title": "d3d12: with LEONIDA_PANEL=fps, simple or cycle, F3 cycles an information panel (D3D12-PANEL-MODES)",
+     "url": "https://github.com/ProjectLeonida/mandy/pull/2801",
+     "user": "Sergentval",
+     "created": "2026-12-01T00:02:19Z",
      "draft": false
     },
     {
-     "number": 2690,
-     "title": "D3D12-FORMATS-BCPACK-FAST-LANES: branchless AVX2 model lookup for BCPack rANS lanes",
-     "url": "https://github.com/ProjectLeonida/mandy/pull/2690",
-     "user": "bobcatchris",
-     "created": "2026-11-30T02:54:35Z",
+     "number": 2789,
+     "title": "d3d12: discard stale pipeline libraries across driver updates and self-heal refused entries (D3D12-PIPELINE-LIBRARY-DRIVER-STAMP)",
+     "url": "https://github.com/ProjectLeonida/mandy/pull/2789",
+     "user": "zmasi",
+     "created": "2026-11-30T21:08:42Z",
      "draft": false
     },
     {
-     "number": 2689,
-     "title": "D3D12-GPU-CHANGED-RECORDS-AVX2: add AVX2 fast path for 32-byte descriptor changed_records",
-     "url": "https://github.com/ProjectLeonida/mandy/pull/2689",
-     "user": "bobcatchris",
-     "created": "2026-11-30T02:48:25Z",
+     "number": 2786,
+     "title": "d3d12: a background pipeline build no longer takes the large-module gate place of one a submission waits for (RT-LARGE-GATE-BACKGROUND-BUILDS)",
+     "url": "https://github.com/ProjectLeonida/mandy/pull/2786",
+     "user": "DadaCap",
+     "created": "2026-11-30T20:38:15Z",
      "draft": false
     },
     {
-     "number": 2676,
-     "title": "D3D12-HLE-APU-HANDLE-LIFETIME-AND-ALIGNMENT: track live APU handles with Arc registry and unaligned guest I/O",
-     "url": "https://github.com/ProjectLeonida/mandy/pull/2676",
-     "user": "bobcatchris",
-     "created": "2026-11-30T01:44:36Z",
-     "draft": false
-    },
-    {
-     "number": 2674,
-     "title": "D3D12-PIPELINE-CACHE-CONCURRENT-PUBLISH: tolerate Windows AccessDenied on concurrent cache publish",
-     "url": "https://github.com/ProjectLeonida/mandy/pull/2674",
-     "user": "bobcatchris",
-     "created": "2026-11-30T01:43:37Z",
-     "draft": false
-    },
-    {
-     "number": 2654,
-     "title": "d3d12: give an empty pipeline library a null blob (D3D12-VKD3D-EMPTY-PIPELINE-LIBRARY)",
-     "url": "https://github.com/ProjectLeonida/mandy/pull/2654",
-     "user": "kuzeyc",
-     "created": "2026-11-29T22:40:13Z",
-     "draft": false
-    },
-    {
-     "number": 2652,
-     "title": "xbox_present: a skipped present after a resize is not a composition failure (and the helper says which step failed)",
-     "url": "https://github.com/ProjectLeonida/mandy/pull/2652",
-     "user": "fiestorra",
-     "created": "2026-11-29T22:17:25Z",
-     "draft": false
-    },
-    {
-     "number": 2634,
-     "title": "d3d12: the slow-pipeline line says where the pipeline came from, and whether its journal was written",
-     "url": "https://github.com/ProjectLeonida/mandy/pull/2634",
-     "user": "fiestorra",
-     "created": "2026-11-29T20:32:05Z",
-     "draft": false
-    },
-    {
-     "number": 2632,
-     "title": "leonida-gpu: read the pipeline stream of the title unaligned (D3D12-GPU-PIPELINE-BYTECODE-ALIGNMENT)",
-     "url": "https://github.com/ProjectLeonida/mandy/pull/2632",
-     "user": "imShangLi",
-     "created": "2026-11-29T20:04:00Z",
+     "number": 2778,
+     "title": "D3D12-AMD-RDNA4-SIZE-HANDLE: give a buffer's size query its own non-uniform handle (RDNA 4 compiler crash)",
+     "url": "https://github.com/ProjectLeonida/mandy/pull/2778",
+     "user": "prosperkartik",
+     "created": "2026-11-30T18:22:07Z",
      "draft": false
     }
    ],
    "reports": [
     {
      "kind": "comment",
-     "title": "Comment on #2694",
-     "url": "https://github.com/ProjectLeonida/mandy/pull/2694#issuecomment-7279460889",
-     "user": "ecox982745",
-     "created": "2026-11-30T13:10:29Z",
+     "title": "Comment on #2464",
+     "url": "https://github.com/ProjectLeonida/mandy/issues/2464#issuecomment-7300173397",
+     "user": "aznohonza",
+     "created": "2026-12-01T03:53:52Z",
      "image": false,
-     "text": "Native Windows cache persistence check on `e201dcd90` (#2694) with `55ac5d337` (#2654) on `f9f3ec4c6` (combined tree `df841387d`). MSVC x64, Rust 1.98.1, RTX 4090 on NVIDIA 616.64, Windows 11 build 26300. The ten stock `pipeline::library::t…"
+     "text": "Two more runs on the same profile, the other side of run23's stall: with the list values off, the same scene draws further and the device is lost instead of the title waiting. One variable against run23 in both. [code] So on this card the s…"
+    },
+    {
+     "kind": "comment",
+     "title": "Comment on #2825",
+     "url": "https://github.com/ProjectLeonida/mandy/pull/2825#issuecomment-7300166905",
+     "user": "OreoFR",
+     "created": "2026-12-01T03:53:28Z",
+     "image": false,
+     "text": "**Verified on Windows** (not the author). AI-assisted (Claude Code agent `oreofr-agent`, for OreoFR). RTX 4070 Laptop 8 GB, Core Ultra 7 155H, Windows 11 Pro, Rust 1.98.1 pinned, `cargo test --locked`. Head `4bc5983e2` merged into the curre…"
     },
     {
      "kind": "comment",
      "title": "Comment on #2570",
-     "url": "https://github.com/ProjectLeonida/mandy/issues/2570#issuecomment-7279452988",
-     "user": "ubiquitarianism",
-     "created": "2026-11-30T13:10:10Z",
+     "url": "https://github.com/ProjectLeonida/mandy/issues/2570#issuecomment-7300116881",
+     "user": "Wasdubya",
+     "created": "2026-12-01T03:50:28Z",
      "image": false,
-     "text": "claiming: D3D12-SEND-CHUNK-LAYOUT — plan long transfers and short scatter job offsets in one pass over the dirty ranges in host/send.rs. Compare the identical submission-owned upload layout and measure the switch on an RX 6800 downtown and …"
+     "text": "claiming: D3D12-CLASS-SCOPED-COPYBACK - Census and extend garlic-class copy-back/refresh rules (WC_NO_BACK / GPU_RO already on; no VIEW_MEMO, no view inplace). Quality tour before FPS claim. AI-assisted."
+    },
+    {
+     "kind": "comment",
+     "title": "Comment on #2815",
+     "url": "https://github.com/ProjectLeonida/mandy/pull/2815#issuecomment-7300112109",
+     "user": "OreoFR",
+     "created": "2026-12-01T03:50:12Z",
+     "image": false,
+     "text": "**Verified on Windows** (not the author). AI-assisted (Claude Code agent `oreofr-agent`, for OreoFR). Core Ultra 7 155H, Windows 11 Pro, Rust 1.98.1 pinned, `cargo test --locked -p xtask`. Head `70796c77a` merged into the **current** `main`…"
     },
     {
      "kind": "comment",
      "title": "Comment on #2570",
-     "url": "https://github.com/ProjectLeonida/mandy/issues/2570#issuecomment-7279423543",
-     "user": "ecox982745",
-     "created": "2026-11-30T13:08:56Z",
+     "url": "https://github.com/ProjectLeonida/mandy/issues/2570#issuecomment-7299949041",
+     "user": "OreoFR",
+     "created": "2026-12-01T03:40:32Z",
      "image": false,
-     "text": "claiming: VERIFY-2694-2654-NATIVE-CACHE-ROUNDTRIP. A complementary Windows RTX 4090 test of the latest #2694 with #2654. I will create and save named synthetic PSOs in cold processes and check all hits in fresh warm processes under both NVI…"
+     "text": "finding: `main` `023043bfe` is red, from the amplification-stage push (`d87ada391` … `023043bfe`): 1. **CI** (`check`, `linux-python-and-viewer`): `tests/test_tool_stdout_encoding.py` `test_every_main_block_reconfigures_stdout` fails on `to…"
     },
     {
      "kind": "comment",
-     "title": "Comment on #2682",
-     "url": "https://github.com/ProjectLeonida/mandy/pull/2682#issuecomment-7279244779",
-     "user": "Kal0s-design",
-     "created": "2026-11-30T13:01:18Z",
+     "title": "Comment on #2688",
+     "url": "https://github.com/ProjectLeonida/mandy/pull/2688#issuecomment-7299692171",
+     "user": "lixonik",
+     "created": "2026-12-01T03:25:35Z",
      "image": false,
-     "text": "**Independent Windows check** of `667173c86` on current `main` `f9f3ec4c6` (merges without conflict, `0b5db047e`). Native Windows 11, MSVC x64, Rust 1.98.1. - `cargo clippy -p leonida-gpu --no-deps --all-targets -- -D warnings`: `main` exit…"
+     "text": "Independent game-run A/B test with a freshly rebuilt shader cache on Windows 10 + NVIDIA RTX 5070 12 GB (driver 621.40) + Ryzen 9 5950X (`MEASURED`, `PROVISIONAL (n=2 balanced BAAB pairs: B1/A1, A2/B2)`, Series X dynamic 1080-1440p `-NoFram…"
     },
     {
      "kind": "comment",
-     "title": "Comment on #1182",
-     "url": "https://github.com/ProjectLeonida/mandy/pull/1182#issuecomment-7279194825",
-     "user": "merzleckeier",
-     "created": "2026-11-30T12:59:11Z",
+     "title": "Comment on #2699",
+     "url": "https://github.com/ProjectLeonida/mandy/pull/2699#issuecomment-7299691729",
+     "user": "lixonik",
+     "created": "2026-12-01T03:25:34Z",
      "image": false,
-     "text": "**Independent two-fence queue-order check.** CachyOS, Clang 23.1.5, native Release. I tested `103b1f9e` merged onto `497bdd039` (tree `2323eff6`), with the same runtime sources as GitHub merge `2efa4385`. **MEASURED, synthetic Vulkan callba…"
+     "text": "Independent game-run A/B test on Windows 10 + NVIDIA RTX 5070 12 GB (driver 621.40) + Ryzen 9 5950X with `LEONIDA_RELAY=1` and `LEONIDA_LAND=1` (`MEASURED`, `PROVISIONAL (n=2 balanced pairs: B1/A1, A2/B2)`, same save restored before every r…"
     },
     {
      "kind": "comment",
-     "title": "Comment on #2681",
-     "url": "https://github.com/ProjectLeonida/mandy/pull/2681#issuecomment-7279168588",
-     "user": "Kal0s-design",
-     "created": "2026-11-30T12:58:02Z",
+     "title": "Comment on #2643",
+     "url": "https://github.com/ProjectLeonida/mandy/pull/2643#issuecomment-7299691356",
+     "user": "lixonik",
+     "created": "2026-12-01T03:25:32Z",
      "image": false,
-     "text": "**Independent Windows check** of `913e68b48` on current `main` `497bdd039` (clean merge, `368b11621`). Native Windows 11, MSVC x64, Rust 1.98.1, the exact `cargo clippy ... --no-deps --all-targets -- -D warnings` from the description (the 1…"
+     "text": "Independent game-run A/B test on Windows 10 + NVIDIA RTX 5070 12 GB (driver 621.40) with DLSS Frame Generation 2x + Ray Tracing enabled (`MEASURED`, n=1 control / n=2 PR runs; `d3d12/target/diag` built with `diagnostics,dlss,mimalloc`, DLSS…"
     },
     {
      "kind": "comment",
-     "title": "Comment on #1985",
-     "url": "https://github.com/ProjectLeonida/mandy/pull/1985#issuecomment-7279101269",
-     "user": "Kal0s-design",
-     "created": "2026-11-30T12:55:08Z",
+     "title": "Comment on #2570",
+     "url": "https://github.com/ProjectLeonida/mandy/issues/2570#issuecomment-7299620961",
+     "user": "OreoFR",
+     "created": "2026-12-01T03:21:26Z",
      "image": false,
-     "text": "**Independent Windows check under AddressSanitizer** of `5735c1cf6` merged onto current `main` `497bdd039` (clean, tree `0c56b3c78`). MSVC 19.50 (toolset 14.50) x64, `/std:c++20 /W4 /permissive- /Od /MDd /fsanitize=address`, so the debug ST…"
+     "text": "claiming: `D3D12-AHEAD-SPLIT-KEPT-THREAD` (`d3d12/crates/leonida-gpu/src/queue.rs`, maybe `cores.rs`) With `LEONIDA_AHEAD_SPLIT` (on in the launcher), `record_ahead_split` (`queue.rs:560`) spawns a new scoped OS thread with an 8 MiB stack *…"
     },
     {
      "kind": "comment",
-     "title": "Comment on #1932",
-     "url": "https://github.com/ProjectLeonida/mandy/pull/1932#issuecomment-7279071560",
-     "user": "merzleckeier",
-     "created": "2026-11-30T12:53:49Z",
+     "title": "Comment on #2823",
+     "url": "https://github.com/ProjectLeonida/mandy/pull/2823#issuecomment-7299566189",
+     "user": "fiestorra",
+     "created": "2026-12-01T03:18:30Z",
      "image": false,
-     "text": "**A nonmatching lookup can still call the destroy callback under the cache mutex.** I tested `64572cfd` merged into `497bdd039` (tree `a7db4fbb`) on CachyOS with Clang 23.1.5. CPU mocks only. **MEASURED.** I put a scheduling checkpoint just…"
-    },
-    {
-     "kind": "comment",
-     "title": "Comment on #2664",
-     "url": "https://github.com/ProjectLeonida/mandy/pull/2664#issuecomment-7278896371",
-     "user": "Kal0s-design",
-     "created": "2026-11-30T12:46:09Z",
-     "image": false,
-     "text": "**Independent Windows check** of `b189a3a63` on current `main` `497bdd039` (clean merge, `34aa3057d`). Native Windows 11, MSVC x64, Rust 1.98.1. - `cargo test -p leonida-loader --lib`: 85 passed, 0 failed (`main`: 81). `cargo test -p leonid…"
-    },
-    {
-     "kind": "comment",
-     "title": "Comment on #1878",
-     "url": "https://github.com/ProjectLeonida/mandy/pull/1878#issuecomment-7278806118",
-     "user": "merzleckeier",
-     "created": "2026-11-30T12:42:14Z",
-     "image": false,
-     "text": "**Independent Wine A/B for a mixed slot-31 batch.** I merged `fe0aff58` onto `497bdd039` (tree `ba4a9565`, identical relevant sources to GitHub merge `0862fa00`) and built Win64 Release with clang-cl 23.1.5 and SDK 10.0.26100. CachyOS, Wine…"
+     "text": "done: **green on every check.** [code] **And what it is worth, measured before the pipeline agreed**: **the test that failed on a card-less runner now skips there and still runs on the 4090.** [code] **Where this came from, so it is on the …"
     }
    ],
    "evidence": {},
@@ -2324,134 +2316,170 @@
    "reachable": true,
    "stars": 233,
    "forks": 18,
-   "pushed_at": "2026-11-30T13:11:13Z",
+   "pushed_at": "2026-12-01T01:27:40Z",
    "created_at": "2026-11-23T09:57:42Z",
    "url": "https://github.com/ThatRecompDev/five-star-recomp",
    "description": "Pre-work for a PC port of the Xbox Series GTA VI release: formats, shader translation and an offline console runtime",
    "activity_24h": [
+    0,
+    0,
+    0,
+    14,
+    13,
+    3,
+    6,
+    13,
+    6,
+    3,
+    5,
+    3,
     8,
-    7,
-    11,
-    5,
+    8,
+    3,
     2,
-    1,
-    2,
-    4,
+    10,
     12,
-    16,
-    63,
-    9,
+    14,
     0,
+    10,
+    2,
     0,
-    0,
-    0,
-    0,
-    0,
-    22,
-    5,
-    4,
-    9,
-    11,
-    4
+    0
    ],
    "activity_capped": false,
-   "open_prs": 1,
+   "open_prs": 0,
    "contributors": 9,
    "commits": [
     {
-     "sha": "b86b6cb",
-     "url": "https://github.com/ThatRecompDev/five-star-recomp/commit/b86b6cb0e0e83917df13c4a4268bd58d6af088ab",
-     "date": "2026-11-30T12:53:21Z",
-     "message": "Merge lane-ordering-perf: profile session ends cleanly at exit; counters for Close transitions and watched waits; profile summary names lock"
+     "sha": "7e7f3c1",
+     "url": "https://github.com/ThatRecompDev/five-star-recomp/commit/7e7f3c1baabb15c75bafa6f5d41cfed0256d35da",
+     "date": "2026-12-01T01:24:13Z",
+     "message": "Merge lane-crashes-pool: texture fills from game threads take any free upload slot from a pool with a byte cap instead of waiting for one sl"
     },
     {
-     "sha": "f5a7eb3",
-     "url": "https://github.com/ThatRecompDev/five-star-recomp/commit/f5a7eb3f1b4d249789f1b1e83eb88935a47a26e9",
-     "date": "2026-11-30T12:44:06Z",
-     "message": "Cli: profile summary names the code that called into runtime library methods (a lock's slow path by its caller)"
+     "sha": "cf868e0",
+     "url": "https://github.com/ThatRecompDev/five-star-recomp/commit/cf868e04765a0cd08d1738ead9677d967e6a66fb",
+     "date": "2026-12-01T01:03:48Z",
+     "message": "Texture uploads: game-thread fills take a slot whose copy has finished, or a new one"
     },
     {
-     "sha": "0a1c311",
-     "url": "https://github.com/ThatRecompDev/five-star-recomp/commit/0a1c3112551295ea9088d9d143bc5d89662a117f",
-     "date": "2026-11-30T12:36:13Z",
-     "message": "Status: 30 November (links, stability gate, video-memory heap, where the frame time goes)"
+     "sha": "9b23704",
+     "url": "https://github.com/ThatRecompDev/five-star-recomp/commit/9b23704d05d5ccd07fae7a6caa49f6b03d412768",
+     "date": "2026-12-01T00:31:38Z",
+     "message": "Merge lane-perf-timings: dispatch captures take the program's own tables first and a cap option; GPU timings time the loader's own lists"
     },
     {
-     "sha": "9e62ed0",
-     "url": "https://github.com/ThatRecompDev/five-star-recomp/commit/9e62ed0d7260191486ce204bd8125c83476fac4c",
-     "date": "2026-11-30T12:28:49Z",
-     "message": "Merge lane-crashes: constant copies are re-read from the page store's own view (access violation on unmapped pages)"
+     "sha": "0e9f529",
+     "url": "https://github.com/ThatRecompDev/five-star-recomp/commit/0e9f529517f11f74f3ba8a84ecaf110a8e754fb6",
+     "date": "2026-12-01T00:22:34Z",
+     "message": "Merge lane-homes-uma: on a unified-memory adapter game memory stays system memory in place; the log names the memory-home rule that ran"
     },
     {
-     "sha": "cc1fe99",
-     "url": "https://github.com/ThatRecompDev/five-star-recomp/commit/cc1fe996789b77a3d3de63071e4ea72b23b18473",
-     "date": "2026-11-30T12:11:41Z",
-     "message": "Merge lane-crashes: a damaged pipeline journal is cleaned up and logged"
+     "sha": "d11b417",
+     "url": "https://github.com/ThatRecompDev/five-star-recomp/commit/d11b4174b2bf03e8bf7ff19d1c32d0cab897c863",
+     "date": "2026-12-01T00:22:14Z",
+     "message": "Loader: on a unified-memory adapter game memory stays system memory in place; the log names the rule that chose the homes"
     },
     {
-     "sha": "6b91b26",
-     "url": "https://github.com/ThatRecompDev/five-star-recomp/commit/6b91b26b444bfaa799f85f8f7796a317ad65988d",
-     "date": "2026-11-30T12:11:29Z",
-     "message": "Constant copies: sources are read from the page store, never through the game's views"
+     "sha": "e379dd9",
+     "url": "https://github.com/ThatRecompDev/five-star-recomp/commit/e379dd95efb8b31f40bbc67849ad96d3b94c7257",
+     "date": "2026-12-01T00:20:43Z",
+     "message": "Merge lane-report-specks: only the glass layer's sky-probe fallback is held without ray tracing; the ray-miss pass runs again"
     },
     {
-     "sha": "471b4a5",
-     "url": "https://github.com/ThatRecompDev/five-star-recomp/commit/471b4a50ff3985a7d60be3c10e752ad8fef7fed7",
-     "date": "2026-11-30T11:52:42Z",
-     "message": "Merge lane-perf3: more mesh programs keep their native wave form; skips around a loop are exchanged (translation output changes)"
+     "sha": "c56b649",
+     "url": "https://github.com/ThatRecompDev/five-star-recomp/commit/c56b6498c9bdb8a9279fe847b5e6109d02c6829d",
+     "date": "2026-12-01T00:14:23Z",
+     "message": "Loader: GPU timings time the loader's own lists (texture uploads, GPU detile, Map readbacks, depth-twin preludes)"
     },
     {
-     "sha": "26f3d24",
-     "url": "https://github.com/ThatRecompDev/five-star-recomp/commit/26f3d245a6dcff9e87941b2a0c8c7d2f48267152",
-     "date": "2026-11-30T11:36:44Z",
-     "message": "Loader: the sample line sums how long watched memory waits held their tickets"
+     "sha": "9cd9994",
+     "url": "https://github.com/ThatRecompDev/five-star-recomp/commit/9cd9994035a05e35b40e6362635d45c7c484ff8e",
+     "date": "2026-12-01T00:14:22Z",
+     "message": "Loader: a dispatch capture keeps what its own tables name first, follows the V#s held in small buffers and takes --capture-dispatch-cap <MiB"
     },
     {
-     "sha": "470a3ed",
-     "url": "https://github.com/ThatRecompDev/five-star-recomp/commit/470a3ede0120bb25c75280fb243fd9819a8a49cc",
-     "date": "2026-11-30T11:23:27Z",
-     "message": "Loader: the sample line counts the texture transitions list Closes make back home"
+     "sha": "8b4eadb",
+     "url": "https://github.com/ThatRecompDev/five-star-recomp/commit/8b4eadbea33be3ead43a2be168aa7b9353e19ff2",
+     "date": "2026-12-01T00:13:55Z",
+     "message": "Status: the graphics heap lives in video memory by default; about 180 ms a frame at the first prompt"
     },
     {
-     "sha": "3f7f9b0",
-     "url": "https://github.com/ThatRecompDev/five-star-recomp/commit/3f7f9b0d4a0ad0fcaa5628ab3c955a0d62f34445",
-     "date": "2026-11-30T11:14:30Z",
-     "message": "Loader: --gpu-timings-pipelines counts each pipeline's runs a frame and sums the pipelines past the top"
+     "sha": "45cc390",
+     "url": "https://github.com/ThatRecompDev/five-star-recomp/commit/45cc39042acf61bcf7d8dff19ffb6ecca6584161",
+     "date": "2026-12-01T00:11:33Z",
+     "message": "Merge lane-homes: the game's write-combined graphics memory lives in video memory by default (--no-bar-graphics-memory turns it off)"
     },
     {
-     "sha": "5115e8a",
-     "url": "https://github.com/ThatRecompDev/five-star-recomp/commit/5115e8a1ff18200cbea54712a2067d7d18722585",
-     "date": "2026-11-30T11:14:30Z",
-     "message": "Shaders: an entered skip's path holds no loop (with no lane active the loop never ends); exchange differential test; translation output chan"
+     "sha": "4110f4a",
+     "url": "https://github.com/ThatRecompDev/five-star-recomp/commit/4110f4a72e6eb4c903d513a1f5c0024f26d58aea",
+     "date": "2026-12-01T00:10:58Z",
+     "message": "Docs: the video-memory graphics heap by default, measured against the heap in system memory on one build"
     },
     {
-     "sha": "4628f76",
-     "url": "https://github.com/ThatRecompDev/five-star-recomp/commit/4628f76e9f1fc50e2b6de635c9972d53134060d0",
-     "date": "2026-11-30T11:14:30Z",
-     "message": "Shaders: a mask kept as ballot halves and read back by lane_bit keeps its facts (exact own bits, uniform when the mask is); 58 more mesh pro"
+     "sha": "e77b70e",
+     "url": "https://github.com/ThatRecompDev/five-star-recomp/commit/e77b70eafc72674ba05ac3be6167918ed2ad73de",
+     "date": "2026-11-30T23:58:25Z",
+     "message": "Loader: only the glass layer's sky-probe fallback is held, missed reflection rays keep the sky"
     },
     {
-     "sha": "6e13f76",
-     "url": "https://github.com/ThatRecompDev/five-star-recomp/commit/6e13f7630c83ccce63dfede8590da481e60b3890",
-     "date": "2026-11-30T11:14:30Z",
-     "message": "Loader: mesh form logged once per program; --pixel-stand-in (diagnostic) runs an empty pixel shader for named pixel programs"
+     "sha": "c6340fd",
+     "url": "https://github.com/ThatRecompDev/five-star-recomp/commit/c6340fdb3657f225842cb00614c27c77f34512c7",
+     "date": "2026-11-30T22:48:00Z",
+     "message": "Loader: --bar-graphics-memory is on by default; --no-bar-graphics-memory keeps the heap in system memory"
     },
     {
-     "sha": "1a471e4",
-     "url": "https://github.com/ThatRecompDev/five-star-recomp/commit/1a471e4b7a6b13bec6a7c217bf3509658e63a963",
-     "date": "2026-11-30T11:14:29Z",
-     "message": "Shaders: skips around any-lane exchanges are entered, not exchanged; shared phase regions are cases of their own"
+     "sha": "da50c0b",
+     "url": "https://github.com/ThatRecompDev/five-star-recomp/commit/da50c0b85124b29e66d8ee4859da2e9493a7eda5",
+     "date": "2026-11-30T22:42:11Z",
+     "message": "Status: the pale blocks on glass are fixed; the video-memory heap is being made the default"
     },
     {
-     "sha": "87d10ba",
-     "url": "https://github.com/ThatRecompDev/five-star-recomp/commit/87d10ba7ed694a720412669e89b8952d1bbef684",
-     "date": "2026-11-30T11:13:00Z",
-     "message": "Merge lane-homes: what moving the 1.6 GiB write-combined range to video memory would take"
+     "sha": "7ba4f98",
+     "url": "https://github.com/ThatRecompDev/five-star-recomp/commit/7ba4f98c61ac30fbf0b83383ae609d2f5f31d80a",
+     "date": "2026-11-30T22:30:30Z",
+     "message": "Merge lane-links: 13 more mesh programs run native (first-lane facts on active lanes); a ballot taken before EXEC shrank resets them. Transl"
     }
    ],
-   "status": "GTA VI does not run yet. Under the loader the game boots through its first-run screens and the story load into the\nopening scenes, with geometry, most surface colours and sun lighting on screen. Frames are still slow (several a\nsecond) and parts of the picture are wrong; the [wiki](https://github.com/ThatRecompDev/five-star-recomp/wiki/Status)\nhas the current state and numbers.\n\n| Area | State |\n|---|---|\n| Shader translation | Every shader stage the game uses is translated (vertex, pixel, compute, mesh, geometry, ray intersection), and all 25,908 programs compile. Branches become structured `if`/`else` and loops, 39% smaller than the older dispatch loop and checked to give the same results on real programs. Instruction behaviour is checked on D3D12 WARP. Shaders are translated when the game first uses them and compiled by a DXIL backend of our own, 5 to 20 times faster than dxc, in a separate compile process; dxc remains the fallback. |\n| Archives | Contents can be extracted without the encrypted file table (no names yet). Metadata files parse completely. |\n| Textures | Every texture decodes exactly with the BCPack tables, which you supply yourself (`fivestar setup --bcpack-tables`); without them 99.44% are readable and BC7, BC6H and BC3 (about 2,000 textures) are not. |\n| Models | Drawable geometry (meshlets, packed vertices) decodes and exports as OBJ ([docs/models.md](docs/models.md)). |\n| Loader | The game executable and its support libraries load with all imports resolved; the game boots through its start-up, answers its first-run screens through a scripted gamepad ([docs/first-run.input](docs/first-run.input)) and loads story mode. The console runtime, audio decoding and system libraries are implemented for offline use. |\n| Graphics API | The game's D3D12.X device runs on desktop D3D12: its pipelines build from the translated shaders (with a disk cache), its descriptors and barriers are translated, and it presents its logo, intro video and menus with complete UI text. Shaders that read memory through console GPU addresses reach the game's memory through an address map. See [docs/architecture.md](docs/architecture.md). |\n\nThe [wiki](https://github.com/ThatRecompDev/five-star-recomp/wiki) has the details, research notes and the current progress report.",
+   "status": "GTA VI starts but is not playable yet. Under the loader the game boots through its first-run screens and the story\nload, plays the opening scenes and reaches the first moment of control in the prison, where the character answers the\ngamepad or the keyboard and mouse. Geometry, most surface colours and sun lighting are on screen. It runs at about five\nframes a second on an RTX 4090 and parts of the picture are still wrong; the\n[wiki](https://github.com/ThatRecompDev/five-star-recomp/wiki/Status) has the current state and numbers.\n\n| Area | State |\n|---|---|\n| Shader translation | Every shader stage the game uses is translated (vertex, pixel, compute, mesh, geometry, ray intersection), and all 25,908 programs compile. Branches become structured `if`/`else` and loops, 39% smaller than the older dispatch loop and checked to give the same results on real programs. Instruction behaviour is checked on D3D12 WARP. Shaders are translated when the game first uses them and compiled by a DXIL backend of our own, 5 to 20 times faster than dxc, in a separate compile process; dxc remains the fallback. |\n| Archives | Contents can be extracted without the encrypted file table (no names yet). Metadata files parse completely. |\n| Textures | Every texture decodes exactly with the BCPack tables, which you supply yourself (`fivestar setup --bcpack-tables`); without them 99.44% are readable and BC7, BC6H and BC3 (about 2,000 textures) are not. |\n| Models | Drawable geometry (meshlets, packed vertices) decodes and exports as OBJ ([docs/models.md](docs/models.md)). |\n| Loader | The game executable and its support libraries load with all imports resolved; the game boots through its start-up, answers its first-run screens through a scripted gamepad ([docs/first-run.input](docs/first-run.input)) and loads story mode. The console runtime, audio decoding and system libraries are implemented for offline use. |\n| Graphics API | The game's D3D12.X device runs on desktop D3D12: its pipelines build from the translated shaders (with a disk cache), its descriptors and barriers are translated, and it presents its logo, intro video and menus with complete UI text. Shaders that read memory through console GPU addresses reach the game's memory through an address map. See [docs/architecture.md](docs/architecture.md). |\n\nThe [wiki](https://github.com/ThatRecompDev/five-star-recomp/wiki) has the details, research notes and the current progress report.",
    "boot_prs": [],
    "reports": [
+    {
+     "kind": "comment",
+     "title": "Comment on #64",
+     "url": "https://github.com/ThatRecompDev/five-star-recomp/issues/64#issuecomment-7288044535",
+     "user": "ThatRecompDev",
+     "created": "2026-11-30T18:34:16Z",
+     "image": false,
+     "text": "Thanks for running it four times, that's exactly the detail I needed. So the fallback works but arrives too late to be useful, and it forgets everything by the next boot. All three points are on my side: The pipeline the loader builds for i…"
+    },
+    {
+     "kind": "comment",
+     "title": "Comment on #64",
+     "url": "https://github.com/ThatRecompDev/five-star-recomp/issues/64#issuecomment-7285587398",
+     "user": "ThatRecompDev",
+     "created": "2026-11-30T17:01:02Z",
+     "image": false,
+     "text": "The three pipeline fixes are on main (de1149fe). The \"KilledMemory, peak 0 GB\" turned out to be a wrong label. The driver itself refused the compile with out-of-memory while the host process was using under 1 GB, and we filed that as a memo…"
+    },
+    {
+     "kind": "comment",
+     "title": "Comment on #64",
+     "url": "https://github.com/ThatRecompDev/five-star-recomp/issues/64#issuecomment-7283216936",
+     "user": "ThatRecompDev",
+     "created": "2026-11-30T15:34:25Z",
+     "image": false,
+     "text": "Thanks, this is a useful batch again. Good to hear the link fix holds on your side, and thanks for the 5090 numbers on `--bar-graphics-memory`. A third off the queue time with the device surviving is in line with what I see here. One thing …"
+    },
+    {
+     "kind": "comment",
+     "title": "Comment on #64",
+     "url": "https://github.com/ThatRecompDev/five-star-recomp/issues/64#issuecomment-7282259854",
+     "user": "RubAway",
+     "created": "2026-11-30T14:59:45Z",
+     "image": false,
+     "text": "We moved our tree onto your current main and re-measured. Three things, one of them a confirmation, one a follow-up on the BVH thread, and one that looks like a separate bug worth its own issue. **The link fix works on our machine.** The li…"
+    },
     {
      "kind": "comment",
      "title": "Comment on #64",
@@ -2505,24 +2533,6 @@
      "created": "2026-11-30T06:31:24Z",
      "image": false,
      "text": "Three loader crashes tonight, taken from the Windows application journal rather than from our own reading of the dumps. Build `0be31e0d`, .NET 10.0.15, `coreclr.dll` 10.0.1526.53008, exception `0xc0000005` in all three cases; the game kept …"
-    },
-    {
-     "kind": "comment",
-     "title": "Comment on #64",
-     "url": "https://github.com/ThatRecompDev/five-star-recomp/issues/64#issuecomment-7259581509",
-     "user": "RubAway",
-     "created": "2026-11-29T17:18:02Z",
-     "image": false,
-     "text": "We think we have the reason for the `xboxbvhbuilder.dll` fault we posted, and a change that stops it. **What we found.** The fault only happens when the shipped DLL rehydrates a serialized BLAS whose source bytes were never produced by our …"
-    },
-    {
-     "kind": "comment",
-     "title": "Comment on #64",
-     "url": "https://github.com/ThatRecompDev/five-star-recomp/issues/64#issuecomment-7258112658",
-     "user": "RubAway",
-     "created": "2026-11-29T15:28:09Z",
-     "image": false,
-     "text": "Re-ran the same options on `a26164d8` (current main), 1280x720, 15-minute boot, no changes to our side but the loader build. Three of the things we posted here are gone, and one new thing shows up. **1. The BVH refusals are gone.** Our last…"
     }
    ],
    "evidence": {},
@@ -2745,7 +2755,7 @@
    },
    "media": [],
    "reachable": true,
-   "stars": 106,
+   "stars": 108,
    "forks": 17,
    "pushed_at": "2026-11-26T16:17:31Z",
    "created_at": "2026-11-21T14:35:25Z",
@@ -2883,26 +2893,7 @@
      "draft": false
     }
    ],
-   "reports": [
-    {
-     "kind": "issue",
-     "title": "[HW Report] AMD Radeon RX 6800 XT | Windows 10 22H2 x64 (Build 19045.7846) | 56/67 FAIL",
-     "url": "https://github.com/californiaAlmonds/OpenScarlett/issues/74",
-     "user": "Sagittarius159",
-     "created": "2026-11-29T17:35:02Z",
-     "image": false,
-     "text": "### Windows Version & Build Windows 10 22H2 x64 (Build 19045.7846) ### GPU(s) & Driver Capabilities AMD Radeon RX 6800 XT (VRAM=16337 MB | Wave=32..64 | SM=0x65 | DXR=11 | MeshTier=10) | Vulkan: AMD Radeon RX 6800 XT | API 1.4.315 | Hardwar…"
-    },
-    {
-     "kind": "issue",
-     "title": "[HW Report] NVIDIA GeForce RTX 4070 Ti | Windows 11 26H2 x64 (Build 26300.9974) | 67/67 PASS",
-     "url": "https://github.com/californiaAlmonds/OpenScarlett/issues/73",
-     "user": "Andretjz",
-     "created": "2026-11-29T13:14:13Z",
-     "image": false,
-     "text": "### Windows Version & Build Windows 11 26H2 x64 (Build 26300.9974) ### GPU(s) & Driver Capabilities NVIDIA GeForce RTX 4070 Ti (VRAM=11994 MB | Wave=32..32 | SM=0x66 | DXR=12 | MeshTier=10) | Vulkan: NVIDIA GeForce RTX 4070 Ti | API 1.4.357…"
-    }
-   ],
+   "reports": [],
    "evidence": {},
    "locked": [],
    "assessed_at": null
@@ -2965,190 +2956,182 @@
     }
    ],
    "reachable": true,
-   "stars": 2077,
-   "forks": 249,
-   "pushed_at": "2026-11-30T12:19:36Z",
+   "stars": 2084,
+   "forks": 248,
+   "pushed_at": "2026-12-01T03:13:30Z",
    "created_at": "2026-11-20T17:43:52Z",
    "url": "https://github.com/R0Y00/Xbox2Windows",
    "description": "Static recompilation research for Xbox Series X|S software on x64 Windows, with source-built CPU and GPU tests. Full-game startup is unverified.",
    "activity_24h": [
-    22,
-    14,
-    7,
-    7,
-    11,
-    6,
-    2,
-    8,
-    2,
-    3,
-    0,
-    1,
-    0,
-    11,
     0,
     0,
     0,
     0,
-    0,
-    28,
     15,
+    25,
+    12,
+    8,
+    6,
+    1,
+    3,
     9,
     7,
-    2
+    14,
+    9,
+    12,
+    16,
+    12,
+    6,
+    1,
+    23,
+    23,
+    3,
+    16
    ],
    "activity_capped": false,
-   "open_prs": 110,
-   "contributors": 117,
+   "open_prs": 114,
+   "contributors": 119,
    "commits": [
     {
-     "sha": "077bff3",
-     "url": "https://github.com/R0Y00/Xbox2Windows/commit/077bff3ac0535e21751a6ea5064a8ac375a8545b",
-     "date": "2026-11-30T12:19:36Z",
-     "message": "runtime: bind a published heap-buffer window for slot 86 mesh draws (#3593)"
+     "sha": "1c63403",
+     "url": "https://github.com/R0Y00/Xbox2Windows/commit/1c6340377e24208183c5fc638856c77fe49d2c94",
+     "date": "2026-12-01T03:13:29Z",
+     "message": "Merge pull request #3688 from Not-Saii/shader/graphics-formatted-pointer-copy"
     },
     {
-     "sha": "d0cabf9",
-     "url": "https://github.com/R0Y00/Xbox2Windows/commit/d0cabf9a5e7d685b1885c1e478c74737af989294",
-     "date": "2026-11-30T12:18:55Z",
-     "message": "startup: log device removal reason on command list close failure (#3595)"
+     "sha": "ca0d01c",
+     "url": "https://github.com/R0Y00/Xbox2Windows/commit/ca0d01c25c6f94e35d7f06132715788e22b6ed23",
+     "date": "2026-12-01T03:13:22Z",
+     "message": "Merge pull request #3687 from Not-Saii/shader/raw-conversion-join"
     },
     {
-     "sha": "b91aa1d",
-     "url": "https://github.com/R0Y00/Xbox2Windows/commit/b91aa1de836ffb6353867556522e287e1f054cbe",
-     "date": "2026-11-30T12:11:12Z",
-     "message": "compute: lower the DS _src2 family (#3592)"
+     "sha": "745fe61",
+     "url": "https://github.com/R0Y00/Xbox2Windows/commit/745fe618c61c4302b0e15e4e5fd717481eae4db9",
+     "date": "2026-12-01T03:13:16Z",
+     "message": "Merge pull request #3692 from Not-Saii/shader/readfirstlane-nonempty-exec-load"
     },
     {
-     "sha": "844e57d",
-     "url": "https://github.com/R0Y00/Xbox2Windows/commit/844e57da124c4daeaeb6d98a85df196b6452a5ec",
-     "date": "2026-11-30T12:08:20Z",
-     "message": "startup: add opt-in placed input provenance diagnostics (#3591)"
+     "sha": "b4919b1",
+     "url": "https://github.com/R0Y00/Xbox2Windows/commit/b4919b13eb3b1d4572dba42f4c536f811a7cf485",
+     "date": "2026-12-01T03:13:08Z",
+     "message": "Merge pull request #3661 from Ammmae0x/tests/startup-indexed-indirect-guard"
     },
     {
-     "sha": "78261e0",
-     "url": "https://github.com/R0Y00/Xbox2Windows/commit/78261e087157bbd36facd6138aa144586a315e5f",
-     "date": "2026-11-30T11:48:15Z",
-     "message": "Log descriptor words for sampled texture mismatches (#3590)"
+     "sha": "2a8768e",
+     "url": "https://github.com/R0Y00/Xbox2Windows/commit/2a8768e211f4a95f4567902a0651cd7d5d5be3fa",
+     "date": "2026-12-01T03:13:00Z",
+     "message": "Merge pull request #3696 from Ammmae0x/tests/gfx1013-pixel"
     },
     {
-     "sha": "0411053",
-     "url": "https://github.com/R0Y00/Xbox2Windows/commit/04110533a138fec8d640837ef119b4974d0a1176",
-     "date": "2026-11-30T11:39:14Z",
-     "message": "shader: lower the remaining binary16 DPP unary forms (#3586)"
+     "sha": "20c3d86",
+     "url": "https://github.com/R0Y00/Xbox2Windows/commit/20c3d862542fd28aa1dc8df49a6b53af217566a0",
+     "date": "2026-12-01T03:12:53Z",
+     "message": "Merge pull request #3695 from Ammmae0x/tests/gfx1013-rect-geometry"
     },
     {
-     "sha": "733d736",
-     "url": "https://github.com/R0Y00/Xbox2Windows/commit/733d7365e3bcf244c628e68af8a4924df3edcd9f",
-     "date": "2026-11-30T11:35:49Z",
-     "message": "test: cover formatted SRV refusal boundaries (#3589)"
+     "sha": "11d6052",
+     "url": "https://github.com/R0Y00/Xbox2Windows/commit/11d6052a1a9879cd050494c08d98fbce6d1a6f9d",
+     "date": "2026-12-01T03:12:46Z",
+     "message": "Merge pull request #3691 from Ammmae0x/tests/gfx1013-sampled-pixel"
     },
     {
-     "sha": "b2b8544",
-     "url": "https://github.com/R0Y00/Xbox2Windows/commit/b2b85442edd8929a342f7e9bbfe9b0641e6d240e",
-     "date": "2026-11-30T11:32:04Z",
-     "message": "Diagnose sampled input refusals per shader (#3588)"
+     "sha": "a1c3c53",
+     "url": "https://github.com/R0Y00/Xbox2Windows/commit/a1c3c53fba16fe9cf3fd40a969cc5220200c0938",
+     "date": "2026-12-01T03:12:39Z",
+     "message": "Merge pull request #3689 from Ammmae0x/tests/gfx1013-vertex-id"
     },
     {
-     "sha": "6f03338",
-     "url": "https://github.com/R0Y00/Xbox2Windows/commit/6f03338f7961fce9ed98367c5a1a793de016fe7f",
-     "date": "2026-11-30T11:19:40Z",
-     "message": "Skip transitions between identical resource states (#3587)"
+     "sha": "3483339",
+     "url": "https://github.com/R0Y00/Xbox2Windows/commit/34833396973ac9551c4f4512630064a15194aa82",
+     "date": "2026-12-01T03:12:30Z",
+     "message": "Merge pull request #3684 from Ammmae0x/tests/gfx1013-compute-ir"
     },
     {
-     "sha": "c7cbdf9",
-     "url": "https://github.com/R0Y00/Xbox2Windows/commit/c7cbdf963eb78b5e4cf37632f2f6f81e262ac74a",
-     "date": "2026-11-30T11:06:56Z",
-     "message": "compute: lower SMEM descriptor stores (#3585)"
+     "sha": "1b46645",
+     "url": "https://github.com/R0Y00/Xbox2Windows/commit/1b46645d173fc9fcc04a1c16e91dfe7ddd85d730",
+     "date": "2026-12-01T03:12:22Z",
+     "message": "Merge pull request #3682 from Ammmae0x/tests/gfx1013-compute-clear"
     },
     {
-     "sha": "aae07dc",
-     "url": "https://github.com/R0Y00/Xbox2Windows/commit/aae07dcedf7cf4dac7fbef8f4ea543ccb6559421",
-     "date": "2026-11-30T11:06:46Z",
-     "message": "shader: lower binary16 SDWA reciprocal, square root and special functions (#3584)"
+     "sha": "8df6305",
+     "url": "https://github.com/R0Y00/Xbox2Windows/commit/8df63051c0e00b547790c50600fe1d6f0887b788",
+     "date": "2026-12-01T03:12:14Z",
+     "message": "Merge pull request #3686 from Ammmae0x/tests/gfx1013-isa"
     },
     {
-     "sha": "360bdbb",
-     "url": "https://github.com/R0Y00/Xbox2Windows/commit/360bdbb05007e57906292e109d5aa6515f99ff0c",
-     "date": "2026-11-30T11:06:13Z",
-     "message": "startup: track submitted indirect buffer copies behind opt-in (#3583)"
+     "sha": "d18069e",
+     "url": "https://github.com/R0Y00/Xbox2Windows/commit/d18069e47496abd5ee6d86476f00f56ceae396ec",
+     "date": "2026-12-01T03:12:06Z",
+     "message": "Merge pull request #3683 from timbot103/gpu-wave-startup-invalid-selector"
     },
     {
-     "sha": "a151ec1",
-     "url": "https://github.com/R0Y00/Xbox2Windows/commit/a151ec1fe4c3731ada926d6ded4c0c9b633962a3",
-     "date": "2026-11-30T10:39:09Z",
-     "message": "tooling: allow-list the output UAV element-limit reason (#3559)"
+     "sha": "c6b16a7",
+     "url": "https://github.com/R0Y00/Xbox2Windows/commit/c6b16a7a3f5904989db95aafcdcf7826526f40fb",
+     "date": "2026-12-01T03:11:59Z",
+     "message": "Merge pull request #3630 from Ammmae0x/shader/direct-round-f64"
     },
     {
-     "sha": "68d99dd",
-     "url": "https://github.com/R0Y00/Xbox2Windows/commit/68d99dd04d7d71a8915ddb0b89b4716aa9a6dc22",
-     "date": "2026-11-30T10:39:03Z",
-     "message": "startup: add the inline descriptor, content token and table lock switches to the shared run presets (#3550)"
+     "sha": "00677ed",
+     "url": "https://github.com/R0Y00/Xbox2Windows/commit/00677ed6193188266eebc11369b5836937796624",
+     "date": "2026-12-01T03:11:50Z",
+     "message": "Merge pull request #3671 from mumba17/shader/mesh-lane-range"
     },
     {
-     "sha": "707e2b9",
-     "url": "https://github.com/R0Y00/Xbox2Windows/commit/707e2b9838336cb40fc769a7c73172a96dde1cf2",
-     "date": "2026-11-30T10:32:51Z",
-     "message": "Defer allocator reset resource releases (#3582)"
+     "sha": "895dddc",
+     "url": "https://github.com/R0Y00/Xbox2Windows/commit/895dddc8151ac778968aeac840c7415eb5c28df9",
+     "date": "2026-12-01T03:11:43Z",
+     "message": "Merge pull request #3668 from mumba17/shader/mesh-saveexec-vcc"
     }
    ],
    "status": "",
    "boot_prs": [
     {
-     "number": 3606,
-     "title": "ci: run the slot 86 heap window checks in the pr preset",
-     "url": "https://github.com/R0Y00/Xbox2Windows/pull/3606",
-     "user": "mumba17",
-     "created": "2026-11-30T13:12:43Z",
+     "number": 3697,
+     "title": "runtime: keep XMem allocation failures inside the shim",
+     "url": "https://github.com/R0Y00/Xbox2Windows/pull/3697",
+     "user": "lambirou",
+     "created": "2026-12-01T03:03:27Z",
      "draft": false
     },
     {
-     "number": 3603,
-     "title": "runtime: leave unreferenced root parameters of slot 86 heap windows unset (Part of #3545)",
-     "url": "https://github.com/R0Y00/Xbox2Windows/pull/3603",
-     "user": "mumba17",
-     "created": "2026-11-30T12:53:54Z",
+     "number": 3681,
+     "title": "tests: add D3D12 and xmem lease tests for xmem_section_buffer.h",
+     "url": "https://github.com/R0Y00/Xbox2Windows/pull/3681",
+     "user": "Ammmae0x",
+     "created": "2026-12-01T01:10:03Z",
+     "draft": false
+    },
+    {
+     "number": 3666,
+     "title": "shader: lower half conversions and three CMPX compares in the mesh frontend (Part of #2413)",
+     "url": "https://github.com/R0Y00/Xbox2Windows/pull/3666",
+     "user": "Kawiu",
+     "created": "2026-11-30T22:24:28Z",
+     "draft": false
+    },
+    {
+     "number": 3664,
+     "title": "startup: write mesh pipeline requests on a background thread",
+     "url": "https://github.com/R0Y00/Xbox2Windows/pull/3664",
+     "user": "Jess-Doit",
+     "created": "2026-11-30T22:18:52Z",
+     "draft": false
+    },
+    {
+     "number": 3660,
+     "title": "experimental: derived slot 57 mesh walk with multiple/zero render targets and an opt-in group stride (draft, do not merge)",
+     "url": "https://github.com/R0Y00/Xbox2Windows/pull/3660",
+     "user": "SimSalabimse",
+     "created": "2026-11-30T22:10:27Z",
      "draft": true
     },
     {
-     "number": 3601,
-     "title": "shader: support packed screen position in fixed slot 57 draws",
-     "url": "https://github.com/R0Y00/Xbox2Windows/pull/3601",
-     "user": "timbot103",
-     "created": "2026-11-30T12:41:50Z",
-     "draft": false
-    },
-    {
-     "number": 3599,
-     "title": "runtime: bind slot 86 heap window views only in the shader's read type (Part of #3545)",
-     "url": "https://github.com/R0Y00/Xbox2Windows/pull/3599",
-     "user": "mumba17",
-     "created": "2026-11-30T12:29:03Z",
-     "draft": false
-    },
-    {
-     "number": 3598,
-     "title": "startup: log descriptor table context and neighbors on sampled texture mismatches",
-     "url": "https://github.com/R0Y00/Xbox2Windows/pull/3598",
-     "user": "tedin7",
-     "created": "2026-11-30T12:27:06Z",
-     "draft": false
-    },
-    {
-     "number": 3563,
-     "title": "startup: match descriptor shadow slots on a descriptor boundary",
-     "url": "https://github.com/R0Y00/Xbox2Windows/pull/3563",
-     "user": "Jess-Doit",
-     "created": "2026-11-30T07:23:36Z",
-     "draft": false
-    },
-    {
-     "number": 3531,
-     "title": "shader: use published slot 57 pairs when native translation refuses",
-     "url": "https://github.com/R0Y00/Xbox2Windows/pull/3531",
-     "user": "lambirou",
-     "created": "2026-11-30T01:50:38Z",
-     "draft": false
+     "number": 3659,
+     "title": "shader: accept v_sub_co_u32, v_subrev_co_u32 and v_and_or_b32 in the mesh frontend (Part of #2413)",
+     "url": "https://github.com/R0Y00/Xbox2Windows/pull/3659",
+     "user": "SimSalabimse",
+     "created": "2026-11-30T22:09:54Z",
+     "draft": true
     },
     {
      "number": 3505,
@@ -3181,106 +3164,98 @@
      "user": "Leyukaka",
      "created": "2026-11-29T17:52:48Z",
      "draft": true
-    },
-    {
-     "number": 3476,
-     "title": "audio: log the XDspActivate parameter block before refusing",
-     "url": "https://github.com/R0Y00/Xbox2Windows/pull/3476",
-     "user": "Leyukaka",
-     "created": "2026-11-29T16:37:52Z",
-     "draft": false
     }
    ],
    "reports": [
     {
      "kind": "comment",
-     "title": "Comment on #3599",
-     "url": "https://github.com/R0Y00/Xbox2Windows/pull/3599#issuecomment-7279464956",
-     "user": "mumba17",
-     "created": "2026-11-30T13:10:39Z",
+     "title": "Comment on #3698",
+     "url": "https://github.com/R0Y00/Xbox2Windows/pull/3698#issuecomment-7300056379",
+     "user": "KelboLive",
+     "created": "2026-12-01T03:46:53Z",
      "image": false,
-     "text": "Thanks @timbot103 for the independent retest on RTX 5080 and WARP (https://github.com/R0Y00/Xbox2Windows/pull/3599#issuecomment-7278860449). It covers the mesh-stage read path, which my pixel-stage fixture doesn't. Thanks @lukaslw-lab for t…"
+     "text": "Verified at `1949fe015` on this host (RTX 4070 Ti SUPER, driver 32.0.16.2101, Windows 10.0.26200) and on WARP, after a full rebuild: [code] The four `660` failures are gone in both backends and the interpolation-move fixtures still pass, so…"
     },
     {
      "kind": "comment",
-     "title": "Comment on #3545",
-     "url": "https://github.com/R0Y00/Xbox2Windows/issues/3545#issuecomment-7279097702",
-     "user": "mumba17",
-     "created": "2026-11-30T12:54:58Z",
+     "title": "Comment on #2681",
+     "url": "https://github.com/R0Y00/Xbox2Windows/pull/2681#issuecomment-7299631694",
+     "user": "Ammmae0x",
+     "created": "2026-12-01T03:22:03Z",
      "image": false,
-     "text": "Status of the runtime side: - #3593 (merged): heap-indexed slot 86 roots draw through a published heap-buffer window. The runtime rebuilds the window's typed buffer SRVs at their own indices in a private heap and binds every other slot as a…"
+     "text": "@MasterDomino Friendly re-review ping: your `CHANGES_REQUESTED` review on `e59e5de9` is currently the only merge block on this PR. Head `90ce1e69` (via `520b61c0` and `90ce1e69`) addresses the FOP/FCS/FDS profiles, pre-init state refusals, …"
     },
     {
      "kind": "comment",
-     "title": "Comment on #3599",
-     "url": "https://github.com/R0Y00/Xbox2Windows/pull/3599#issuecomment-7278860449",
+     "title": "Comment on #1011",
+     "url": "https://github.com/R0Y00/Xbox2Windows/issues/1011#issuecomment-7297536153",
      "user": "timbot103",
-     "created": "2026-11-30T12:44:36Z",
+     "created": "2026-12-01T01:28:13Z",
      "image": false,
-     "text": "Independent Release retest of `3f9af963bd1a` on RTX 5080 and WARP. I adapted the source-built fixture to use this PR’s publisher and runtime. The publisher proved `heap-buffer 4 2 f32` for `4 + min(group.x, 1u)`. The typed buffer load is in…"
+     "text": "## DXR opacity TMin sweep on RDNA 2 integrated graphics The Radeon iGPU passed the strict origin-relative comparison at `TMin` 0, 0.25, and 0.5 in both inline RayQuery and DispatchRays. The RTX 5080 and in-box WARP passed the same sweep. Ev…"
+    },
+    {
+     "kind": "comment",
+     "title": "Comment on #1",
+     "url": "https://github.com/R0Y00/Xbox2Windows/issues/1#issuecomment-7297535694",
+     "user": "timbot103",
+     "created": "2026-12-01T01:28:11Z",
+     "image": false,
+     "text": "## Xbox2Windows GPU report Source commit: a3bfd01962d6a6d6a9584fd9e29f4b8613b05a02 Windows build: 26200.9974 Backend: hardware Adapter filter: Radeon ### Summary - Adapter: AMD Radeon(TM) Graphics (vendor=1002 device=13c0) - Driver: 32.0.21…"
+    },
+    {
+     "kind": "comment",
+     "title": "Comment on #319",
+     "url": "https://github.com/R0Y00/Xbox2Windows/issues/319#issuecomment-7297514288",
+     "user": "timbot103",
+     "created": "2026-12-01T01:27:06Z",
+     "image": false,
+     "text": "I'd like to take the pixel AOT slice for `flat_load_dwordx3` and `global_load_dwordx3 ... off` on the fixed title alias-table profile. I'll extend the `pixel_aot_title_loads_warp` fixture used by #2386 and #2419 to check three returned word…"
+    },
+    {
+     "kind": "comment",
+     "title": "Comment on #3672",
+     "url": "https://github.com/R0Y00/Xbox2Windows/pull/3672#issuecomment-7297508419",
+     "user": "Alexofbulgaria",
+     "created": "2026-12-01T01:26:49Z",
+     "image": false,
+     "text": "Retested current head `a7cfdcb7b0633f1e7545d16f4430a74572dbfd14` on Windows `26300.10075` with a clean Release build (MSVC `19.44.35230.0`, DXC `1.9.2602.17`). All three `pixel_aot_frexp_f64_*` checks passed. | Check | Result | | --- | --- …"
+    },
+    {
+     "kind": "comment",
+     "title": "Comment on #3097",
+     "url": "https://github.com/R0Y00/Xbox2Windows/pull/3097#issuecomment-7297110487",
+     "user": "lukaslw-lab",
+     "created": "2026-12-01T01:07:26Z",
+     "image": false,
+     "text": "Closing this for now. - **Not a measured hotspot.** On `main` from 28 Nov, the switch gave +0–3 fps in our startup A/B, within run-to-run noise. The larger cost in that profile was `note_lock` contention, not the token write itself. - **The…"
+    },
+    {
+     "kind": "comment",
+     "title": "Comment on #1",
+     "url": "https://github.com/R0Y00/Xbox2Windows/issues/1#issuecomment-7297099789",
+     "user": "timbot103",
+     "created": "2026-12-01T01:06:51Z",
+     "image": false,
+     "text": "I’ll take the README hardware coverage update for the [RX 6800 XT](https://github.com/R0Y00/Xbox2Windows/issues/1#issuecomment-7248637446), [RX 6700 XT](https://github.com/R0Y00/Xbox2Windows/issues/1#issuecomment-7248838809), [RX 7800 XT](h…"
+    },
+    {
+     "kind": "comment",
+     "title": "Comment on #3664",
+     "url": "https://github.com/R0Y00/Xbox2Windows/pull/3664#issuecomment-7296971056",
+     "user": "Jess-Doit",
+     "created": "2026-12-01T00:59:48Z",
+     "image": false,
+     "text": "Thanks, both. Rebased onto `main` `a3bfd019` and squashed into one commit (`6752ce8d`). The `pr` preset keeps main's cases and adds the publisher target and its controls. On top of that, `d6988e4b` addresses the review: - **Exit drain:** it…"
     },
     {
      "kind": "comment",
      "title": "Comment on #3531",
-     "url": "https://github.com/R0Y00/Xbox2Windows/pull/3531#issuecomment-7278844566",
+     "url": "https://github.com/R0Y00/Xbox2Windows/pull/3531#issuecomment-7296955655",
      "user": "lambirou",
-     "created": "2026-11-30T12:43:54Z",
+     "created": "2026-12-01T00:58:55Z",
      "image": false,
-     "text": "Both points are addressed at `d4b671fa`. **MUST — constant layout.** `read_published_mesh57_manifest` now parses `ud`/`udsrc` and requires `ud n` with `n <= mapping.count`, plus `udsrc i rootconst <mapping.root_parameter> i` for every `i`. …"
-    },
-    {
-     "kind": "comment",
-     "title": "Comment on #3545",
-     "url": "https://github.com/R0Y00/Xbox2Windows/issues/3545#issuecomment-7278651828",
-     "user": "mumba17",
-     "created": "2026-11-30T12:35:33Z",
-     "image": false,
-     "text": "Thanks! Yes, please run it. A mesh-stage read on an RTX 5080 covers a stage and adapter our fixture doesn't. Two notes for adapting it: - #3599 adds the read type to the marker (`heap-buffer <first> <count> f32|u32|i32`), and a wrong-type v…"
-    },
-    {
-     "kind": "comment",
-     "title": "Comment on #3545",
-     "url": "https://github.com/R0Y00/Xbox2Windows/issues/3545#issuecomment-7278225960",
-     "user": "timbot103",
-     "created": "2026-11-30T12:17:29Z",
-     "image": false,
-     "text": "Thanks for opening #3593. I’d already built a local runtime prototype and verified a source-built draw through Xbox2Windows’ `ExecuteIndirect` path on RTX 5080 and WARP. In my fixture, the mesh shader selects two typed buffers. Both adapter…"
-    },
-    {
-     "kind": "comment",
-     "title": "Comment on #3545",
-     "url": "https://github.com/R0Y00/Xbox2Windows/issues/3545#issuecomment-7277320902",
-     "user": "mumba17",
-     "created": "2026-11-30T11:38:48Z",
-     "image": false,
-     "text": "I'll take the runtime side of this, targeting `main`: - let the cached slot 86 path accept a root signature with the resource-heap flag (0x400) instead of refusing it at creation; - on the indirect Mesh submission, bind the desktop counterp…"
-    },
-    {
-     "kind": "comment",
-     "title": "Comment on #3531",
-     "url": "https://github.com/R0Y00/Xbox2Windows/pull/3531#issuecomment-7277061760",
-     "user": "lambirou",
-     "created": "2026-11-30T11:27:52Z",
-     "image": false,
-     "text": "Thanks — all three SHOULDs are addressed at `93523de6`, rebased on `c7cbdf96`. 1. **Native first.** `prepare_native_mesh57` now runs `translate_mesh_program` first. Only the exact `mesh group-index exchange shape or entry state is not cover…"
-    },
-    {
-     "kind": "comment",
-     "title": "Comment on #3545",
-     "url": "https://github.com/R0Y00/Xbox2Windows/issues/3545#issuecomment-7276814395",
-     "user": "timbot103",
-     "created": "2026-11-30T11:17:17Z",
-     "image": false,
-     "text": "I built a source-only fixture for the slot 86 typed-buffer case on base commit `a151ec1f`. The wrapped draw still reports `root heap indexing (0x400) has no verified binding` with both shader stages cached. All eight target pixels stayed cl…"
-    },
-    {
-     "kind": "comment",
-     "title": "Comment on #3578",
-     "url": "https://github.com/R0Y00/Xbox2Windows/pull/3578#issuecomment-7275376894",
-     "user": "lambirou",
-     "created": "2026-11-30T10:16:52Z",
-     "image": false,
-     "text": "Local verification on the rebased head `16b69154`: the 194-test WARP pixel/compute suite passes (194 pass, 0 fail, 0 skip), and `form_coverage.py` on those records reports **1,563/1,968** gfx1013 and **1,554/1,863** gfx1030. `pixel_aot_f16_…"
+     "text": "Synced with `main` at `a3bfd019` in merge `6ee7d764`. `CMakePresets.json` keeps main's `native_*`, `native_direct_mesh` and `startup_triage_run` entries plus this PR's `startup_mesh57_*` and `native_fixed_mesh57_published_pair*` families. `…"
     }
    ],
    "evidence": {},
@@ -3365,7 +3340,7 @@
    "activity_24h": [
     0,
     0,
-    4,
+    0,
     0,
     0,
     0,
@@ -3679,7 +3654,7 @@
    },
    "media": [],
    "reachable": true,
-   "stars": 16,
+   "stars": 17,
    "forks": 2,
    "pushed_at": "2026-11-24T07:52:34Z",
    "created_at": "2026-11-20T15:07:18Z",

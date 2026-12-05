@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-04T09:58:27Z",
+ "fetched_at": "2026-12-05T01:39:30Z",
  "scale": [
   "Loads",
   "Starts up",
@@ -1619,17 +1619,7 @@
      "draft": false
     }
    ],
-   "reports": [
-    {
-     "kind": "issue",
-     "title": "OpenScarlett (Community Edition): Install failed (see the log)",
-     "url": "https://github.com/OpenCommunityEdition/OpenScarlett/issues/3",
-     "user": "Aallex07",
-     "created": "2026-12-03T23:00:49Z",
-     "image": false,
-     "text": "## What happened ## Launcher - VILauncher 2.2.0 - CPU: Intel(R) Core(TM) i7-10700F CPU @ 2.90GHz - GPU: NVIDIA GeForce RTX 3060 - Memory: 32 GB ## Project - OpenScarlett (Community Edition) (`OpenCommunityEdition/OpenScarlett`) - Last stage…"
-    }
-   ],
+   "reports": [],
    "evidence": {},
    "locked": [],
    "assessed_at": null
@@ -1927,26 +1917,7 @@
    ],
    "status": "| Area | State | Where |\n| :--- | :--- | :--- |\n| Retail Xbox Series X\\|S game | Minecraft (Scarlett build, unmodified exe): boots, main menu, creates/saves/reloads a world, in-game | screenshots above |\n| Loader | Maps the title in-process: relocations, `.pdata`, guest static TLS, import routing, user-path virtualization | `src/pe_loader.rs` |\n| Graphics | D3D12.X command lists replayed onto PC D3D12, console present into a DXGI swap chain | `crates/d3d12_xs/src/{replay,console_list,present}.rs` |\n| Shaders | Minecraft ships DXIL, so its shaders run as-is. Retail RDNA2/GFX10 shaders (VS + PS) are lifted to SM 6.6 HLSL (`hlsl_xbox.rs`), compiled via DXC, and bound into live PC graphics PSOs (`gfx_pso.rs`, `desc_mirror.rs`) | `crates/d3d12_xs/src/{hlsl_xbox,dxbc_xbox,gfx_pso,desc_mirror}.rs` |\n| TheBig6 😉 | v1.0: reaches the opening prison scene, lit and textured, on the Series S profile with an 8 GB card (about 2-3 fps on an RTX 2060 SUPER). Menus, Bink2 video, save data and world streaming work. Shaded areas are still too dark | `runtime/victory`, `docs/PROLOGUE.md` |\n\n---",
    "boot_prs": [],
-   "reports": [
-    {
-     "kind": "issue",
-     "title": "PercyScarlett: Install failed (see the log)",
-     "url": "https://github.com/rpatty-dev/PercyScarlett/issues/18",
-     "user": "Aallex07",
-     "created": "2026-12-03T22:59:26Z",
-     "image": false,
-     "text": "## What happened ## Launcher - VILauncher 2.2.0 - CPU: Intel(R) Core(TM) i7-10700F CPU @ 2.90GHz - GPU: NVIDIA GeForce RTX 3060 - Memory: 32 GB ## Project - PercyScarlett (`rpatty-dev/PercyScarlett`) - Last stage: Install failed (see the lo…"
-    },
-    {
-     "kind": "issue",
-     "title": "PercyScarlett: Install failed (see the log)",
-     "url": "https://github.com/rpatty-dev/PercyScarlett/issues/17",
-     "user": "ORCK12",
-     "created": "2026-12-03T21:23:10Z",
-     "image": false,
-     "text": "## What happened ## Launcher - VILauncher 2.2.0 - CPU: AMD Ryzen 5 9600X 6-Core Processor - GPU: NVIDIA GeForce RTX 5060 Ti, AMD Radeon(TM) Graphics - Memory: 16 GB ## Project - PercyScarlett (`rpatty-dev/PercyScarlett`) - Last stage: Insta…"
-    }
-   ],
+   "reports": [],
    "evidence": {},
    "locked": [
     "device",

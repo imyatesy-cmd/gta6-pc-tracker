@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-10T05:57:32Z",
+ "fetched_at": "2026-12-12T04:33:22Z",
  "scale": [
   "Loads",
   "Starts up",
@@ -1481,8 +1481,8 @@
     }
    ],
    "reachable": true,
-   "stars": 106,
-   "forks": 6,
+   "stars": 105,
+   "forks": 5,
    "pushed_at": "2026-11-25T09:45:19Z",
    "created_at": "2026-11-21T04:47:46Z",
    "url": "https://github.com/OpenCommunityEdition/OpenScarlett",
@@ -1788,8 +1788,8 @@
     }
    ],
    "reachable": true,
-   "stars": 59,
-   "forks": 6,
+   "stars": 58,
+   "forks": 5,
    "pushed_at": "2026-11-29T15:28:54Z",
    "created_at": "2026-11-21T16:49:38Z",
    "url": "https://github.com/rpatty-dev/PercyScarlett",

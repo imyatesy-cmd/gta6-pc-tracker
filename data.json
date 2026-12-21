@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-19T11:52:55Z",
+ "fetched_at": "2026-12-21T23:29:22Z",
  "scale": [
   "Loads",
   "Starts up",
@@ -1388,7 +1388,7 @@
     }
    ],
    "reachable": false,
-   "error": "HTTP 451",
+   "error": "HTTP 404",
    "url": "https://github.com/ubiquitarianism/leonida",
    "evidence": {},
    "locked": [],
